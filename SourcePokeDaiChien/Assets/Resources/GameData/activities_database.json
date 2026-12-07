@@ -1,0 +1,4080 @@
+{
+  "activities": [
+    {
+      "id": 34,
+      "type": "EGrowthFund",
+      "name": "General Benefit",
+      "desc": "More players purchasing Growth Fund, more rewards are shared!",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 728,
+          "title": "Total 10 players bought Growth Fund",
+          "cond1": 10,
+          "cond2": 5,
+          "target": 10,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 20,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 729,
+          "title": "Total 50 players bought Growth Fund",
+          "cond1": 50,
+          "cond2": 5,
+          "target": 50,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 40,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 15,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 730,
+          "title": "Total 100 players bought Growth Fund",
+          "cond1": 100,
+          "cond2": 5,
+          "target": 100,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 60,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 20,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 731,
+          "title": "Total 300 players bought Growth Fund",
+          "cond1": 300,
+          "cond2": 5,
+          "target": 300,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 25,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 732,
+          "title": "Total 500 players bought Growth Fund",
+          "cond1": 500,
+          "cond2": 5,
+          "target": 500,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 30,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "type": "Epikaqiu",
+      "name": "Pikachu's Friendship",
+      "desc": "Receive VIT feast daily at 12:00, 18:00, 21:00!",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 738,
+          "title": "VIT Feast (12:00 - 14:00)",
+          "cond1": 1200,
+          "cond2": 1400,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 100,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            }
+          ]
+        },
+        {
+          "taskId": 739,
+          "title": "VIT Feast (18:00 - 20:00)",
+          "cond1": 1800,
+          "cond2": 2000,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 100,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            }
+          ]
+        },
+        {
+          "taskId": 740,
+          "title": "VIT Feast (21:00 - 22:00)",
+          "cond1": 2100,
+          "cond2": 2200,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 100,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ELevels",
+      "name": "Level Benefit",
+      "desc": "During event player reaching certain level is awarded!",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 355,
+          "title": "Reach Lv.5",
+          "cond1": 5,
+          "cond2": 0,
+          "target": 5,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 50,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70001,
+              "name": "Raid tickets",
+              "num": 5,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2253949278.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            }
+          ]
+        },
+        {
+          "taskId": 356,
+          "title": "Reach Lv.10",
+          "cond1": 10,
+          "cond2": 0,
+          "target": 10,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 50,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70001,
+              "name": "Raid tickets",
+              "num": 5,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2253949278.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            }
+          ]
+        },
+        {
+          "taskId": 357,
+          "title": "Reach Lv.20",
+          "cond1": 20,
+          "cond2": 0,
+          "target": 20,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 50,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70001,
+              "name": "Raid tickets",
+              "num": 5,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2253949278.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 3,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            }
+          ]
+        },
+        {
+          "taskId": 358,
+          "title": "Reach Lv.25",
+          "cond1": 25,
+          "cond2": 0,
+          "target": 25,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70009,
+              "name": "Myst ticket",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1446699555.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10004,
+              "name": "Advance Exp Shard",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2803905483.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            }
+          ]
+        },
+        {
+          "taskId": 359,
+          "title": "Reach Lv.30",
+          "cond1": 30,
+          "cond2": 0,
+          "target": 30,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70009,
+              "name": "Myst ticket",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1446699555.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10004,
+              "name": "Advance Exp Shard",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2803905483.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            }
+          ]
+        },
+        {
+          "taskId": 360,
+          "title": "Reach Lv.35",
+          "cond1": 35,
+          "cond2": 0,
+          "target": 35,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70009,
+              "name": "Myst ticket",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1446699555.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10004,
+              "name": "Advance Exp Shard",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2803905483.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            }
+          ]
+        },
+        {
+          "taskId": 361,
+          "title": "Reach Lv.40",
+          "cond1": 40,
+          "cond2": 0,
+          "target": 40,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10005,
+              "name": "Super Exp Shard",
+              "num": 3,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2523417016.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            }
+          ]
+        },
+        {
+          "taskId": 362,
+          "title": "Reach Lv.45",
+          "cond1": 45,
+          "cond2": 0,
+          "target": 45,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10005,
+              "name": "Super Exp Shard",
+              "num": 3,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2523417016.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            }
+          ]
+        },
+        {
+          "taskId": 363,
+          "title": "Reach Lv.50",
+          "cond1": 50,
+          "cond2": 0,
+          "target": 50,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10005,
+              "name": "Super Exp Shard",
+              "num": 3,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2523417016.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80262,
+              "name": "Pokémon Capsule Coupon",
+              "num": 10,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1676914775.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "type": "EVipmianfei",
+      "name": "VIP Gift",
+      "desc": "Each day, VIP Player will receive their rewards for free",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 857,
+          "title": "VIP 0 Daily Free Gift",
+          "cond1": 0,
+          "cond2": 0,
+          "target": 0,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 10001,
+              "name": "Novice Exp Shard",
+              "num": 2,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3996425717.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 858,
+          "title": "VIP 1 Daily Free Gift",
+          "cond1": 1,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 10,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 1,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 859,
+          "title": "VIP 2 Daily Free Gift",
+          "cond1": 2,
+          "cond2": 0,
+          "target": 2,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 1,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 860,
+          "title": "VIP 3 Daily Free Gift",
+          "cond1": 3,
+          "cond2": 0,
+          "target": 3,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 10,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 1,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 861,
+          "title": "VIP 4 Daily Free Gift",
+          "cond1": 4,
+          "cond2": 0,
+          "target": 4,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 1,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 862,
+          "title": "VIP 5 Daily Free Gift",
+          "cond1": 5,
+          "cond2": 0,
+          "target": 5,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 10,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 1,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            }
+          ]
+        },
+        {
+          "taskId": 863,
+          "title": "VIP 6 Daily Free Gift",
+          "cond1": 6,
+          "cond2": 0,
+          "target": 6,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12002,
+              "name": "Medium Purse",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/31116049.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 864,
+          "title": "VIP 7 Daily Free Gift",
+          "cond1": 7,
+          "cond2": 0,
+          "target": 7,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 10,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12002,
+              "name": "Medium Purse",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/31116049.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 865,
+          "title": "VIP 8 Daily Free Gift",
+          "cond1": 8,
+          "cond2": 0,
+          "target": 8,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12002,
+              "name": "Medium Purse",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/31116049.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 866,
+          "title": "VIP 9 Daily Free Gift",
+          "cond1": 9,
+          "cond2": 0,
+          "target": 9,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12002,
+              "name": "Medium Purse",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/31116049.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 867,
+          "title": "VIP 10 Daily Free Gift",
+          "cond1": 10,
+          "cond2": 0,
+          "target": 10,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12002,
+              "name": "Medium Purse",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/31116049.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 868,
+          "title": "VIP 11 Daily Free Gift",
+          "cond1": 11,
+          "cond2": 0,
+          "target": 11,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70029,
+              "name": "Flash Coin",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2161916769.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            }
+          ]
+        },
+        {
+          "taskId": 869,
+          "title": "VIP 12 Daily Free Gift",
+          "cond1": 12,
+          "cond2": 0,
+          "target": 12,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            }
+          ]
+        },
+        {
+          "taskId": 870,
+          "title": "VIP 13 Daily Free Gift",
+          "cond1": 13,
+          "cond2": 0,
+          "target": 13,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70029,
+              "name": "Flash Coin",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2161916769.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            }
+          ]
+        },
+        {
+          "taskId": 871,
+          "title": "VIP 14 Daily Free Gift",
+          "cond1": 14,
+          "cond2": 0,
+          "target": 14,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            }
+          ]
+        },
+        {
+          "taskId": 872,
+          "title": "VIP 15 Daily Free Gift",
+          "cond1": 15,
+          "cond2": 0,
+          "target": 15,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70029,
+              "name": "Flash Coin",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2161916769.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12003,
+              "name": "Big Purse",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3624291063.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            }
+          ]
+        },
+        {
+          "taskId": 873,
+          "title": "VIP 16 Daily Free Gift",
+          "cond1": 16,
+          "cond2": 0,
+          "target": 16,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70025,
+              "name": "Strike Card",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1744187737.png"
+            }
+          ]
+        },
+        {
+          "taskId": 874,
+          "title": "VIP 17 Daily Free Gift",
+          "cond1": 17,
+          "cond2": 0,
+          "target": 17,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70029,
+              "name": "Flash Coin",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2161916769.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70025,
+              "name": "Strike Card",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1744187737.png"
+            }
+          ]
+        },
+        {
+          "taskId": 875,
+          "title": "VIP 18 Daily Free Gift",
+          "cond1": 18,
+          "cond2": 0,
+          "target": 18,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70025,
+              "name": "Strike Card",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1744187737.png"
+            }
+          ]
+        },
+        {
+          "taskId": 876,
+          "title": "VIP 19 Daily Free Gift",
+          "cond1": 19,
+          "cond2": 0,
+          "target": 19,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70029,
+              "name": "Flash Coin",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2161916769.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70025,
+              "name": "Strike Card",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1744187737.png"
+            }
+          ]
+        },
+        {
+          "taskId": 877,
+          "title": "VIP 20 Daily Free Gift",
+          "cond1": 20,
+          "cond2": 0,
+          "target": 20,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12004,
+              "name": "Super Purse",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1029683891.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70025,
+              "name": "Strike Card",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1744187737.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "type": "ECharge",
+      "name": "Cumulative recharge",
+      "desc": "Cumulative recharge to receive amazing rewards.",
+      "isPermanent": false,
+      "spanMinutes": 9710,
+      "tasks": [
+        {
+          "taskId": 5238,
+          "title": "Totally top up 2000 Diamonds",
+          "cond1": 2000,
+          "cond2": 0,
+          "target": 2000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 100,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 10,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        },
+        {
+          "taskId": 5239,
+          "title": "Totally top up 5000 Diamonds",
+          "cond1": 5000,
+          "cond2": 0,
+          "target": 5000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 275,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 28,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        },
+        {
+          "taskId": 5240,
+          "title": "Totally top up 10000 Diamonds",
+          "cond1": 10000,
+          "cond2": 0,
+          "target": 10000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 600,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 60,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        },
+        {
+          "taskId": 5241,
+          "title": "Totally top up 25000 Diamonds",
+          "cond1": 25000,
+          "cond2": 0,
+          "target": 25000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 1600,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 160,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        },
+        {
+          "taskId": 5242,
+          "title": "Totally top up 50000 Diamonds",
+          "cond1": 50000,
+          "cond2": 0,
+          "target": 50000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 3500,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 350,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        },
+        {
+          "taskId": 5243,
+          "title": "Totally top up 90000 Diamonds",
+          "cond1": 90000,
+          "cond2": 0,
+          "target": 90000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 6200,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 620,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "type": "TTLJchongzhi",
+      "name": "Daily Sale!",
+      "desc": "Daily cumulative recharge to receive amazing rewards. Daily refreshes!(Notice: gifts will be reset the next day, please accept it in time)",
+      "isPermanent": false,
+      "spanMinutes": 1070,
+      "tasks": [
+        {
+          "taskId": 952,
+          "title": "Daily top up 60 Diamonds",
+          "cond1": 60,
+          "cond2": 0,
+          "target": 60,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 5,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 953,
+          "title": "Daily top up 300 Diamonds",
+          "cond1": 300,
+          "cond2": 0,
+          "target": 300,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 25,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 7,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 954,
+          "title": "Daily top up 900 Diamonds",
+          "cond1": 900,
+          "cond2": 0,
+          "target": 900,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 50,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 14,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 955,
+          "title": "Daily top up 1500 Diamonds",
+          "cond1": 1500,
+          "cond2": 0,
+          "target": 1500,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 100,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 28,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 956,
+          "title": "Daily top up 3000 Diamonds",
+          "cond1": 3000,
+          "cond2": 0,
+          "target": 3000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 160,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 45,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 957,
+          "title": "Daily top up 6480 Diamonds",
+          "cond1": 6480,
+          "cond2": 0,
+          "target": 6480,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 350,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80122,
+              "name": "Ice Rose",
+              "num": 98,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2638609344.png"
+            }
+          ]
+        },
+        {
+          "taskId": 958,
+          "title": "Daily top up 12960 Diamonds",
+          "cond1": 12960,
+          "cond2": 0,
+          "target": 12960,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 79001,
+              "name": "Fire Type Master Book",
+              "num": 700,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2168611036.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "type": "ELotteryRMB",
+      "name": "Adv-Capsule Gift!",
+      "desc": "Just one shot, you can claim several items at the same time! Hurry up, man, the Adv-Capsule is summoning!",
+      "isPermanent": false,
+      "spanMinutes": 1070,
+      "tasks": [
+        {
+          "taskId": 2656,
+          "title": "Adv-Capsule Draw x1",
+          "cond1": 1,
+          "cond2": 1004,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2657,
+          "title": "Adv-Capsule Draw x2",
+          "cond1": 2,
+          "cond2": 1004,
+          "target": 2,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2658,
+          "title": "Adv-Capsule Draw x3",
+          "cond1": 3,
+          "cond2": 1004,
+          "target": 3,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2659,
+          "title": "Adv-Capsule Draw x4",
+          "cond1": 4,
+          "cond2": 1004,
+          "target": 4,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2660,
+          "title": "Adv-Capsule Draw x5",
+          "cond1": 5,
+          "cond2": 1004,
+          "target": 5,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2661,
+          "title": "Adv-Capsule Draw x6",
+          "cond1": 6,
+          "cond2": 1004,
+          "target": 6,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2662,
+          "title": "Adv-Capsule Draw x7",
+          "cond1": 7,
+          "cond2": 1004,
+          "target": 7,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2663,
+          "title": "Adv-Capsule Draw x8",
+          "cond1": 8,
+          "cond2": 1004,
+          "target": 8,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2664,
+          "title": "Adv-Capsule Draw x9",
+          "cond1": 9,
+          "cond2": 1004,
+          "target": 9,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2665,
+          "title": "Adv-Capsule Draw x10",
+          "cond1": 10,
+          "cond2": 1004,
+          "target": 10,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2666,
+          "title": "Adv-Capsule Draw x11",
+          "cond1": 11,
+          "cond2": 1004,
+          "target": 11,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2667,
+          "title": "Adv-Capsule Draw x12",
+          "cond1": 12,
+          "cond2": 1004,
+          "target": 12,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2668,
+          "title": "Adv-Capsule Draw x13",
+          "cond1": 13,
+          "cond2": 1004,
+          "target": 13,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2669,
+          "title": "Adv-Capsule Draw x14",
+          "cond1": 14,
+          "cond2": 1004,
+          "target": 14,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2670,
+          "title": "Adv-Capsule Draw x15",
+          "cond1": 15,
+          "cond2": 1004,
+          "target": 15,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2671,
+          "title": "Adv-Capsule Draw x16",
+          "cond1": 16,
+          "cond2": 1004,
+          "target": 16,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2672,
+          "title": "Adv-Capsule Draw x17",
+          "cond1": 17,
+          "cond2": 1004,
+          "target": 17,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2673,
+          "title": "Adv-Capsule Draw x18",
+          "cond1": 18,
+          "cond2": 1004,
+          "target": 18,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2674,
+          "title": "Adv-Capsule Draw x19",
+          "cond1": 19,
+          "cond2": 1004,
+          "target": 19,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2675,
+          "title": "Adv-Capsule Draw x20",
+          "cond1": 20,
+          "cond2": 1004,
+          "target": 20,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 71001,
+              "name": "Deoxys Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Sticker_Manh/Manh_Thuong_Pokemon/71001_Deoxys_Shard.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 12001,
+              "name": "Green HP Roto",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1307440428.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "type": "EWelfareCard",
+      "name": "Daily Diamonds Rewards",
+      "desc": "Super value reward cards and extreme cards allow for a maximum of 14x gem rebates, meaning you can get massive gems daily",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 726,
+          "title": "Monthly Card Daily Diamonds",
+          "cond1": 1,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 120,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 727,
+          "title": "Supreme Card Daily Diamonds",
+          "cond1": 2,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 100,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "type": "EConsumption",
+      "name": "Diamonds Burning",
+      "desc": "Burn your diamonds for amazing gifts. Daily refreshes! (Notice: gifts will be reset the next day, please accept it in time)",
+      "isPermanent": false,
+      "spanMinutes": 1070,
+      "tasks": [
+        {
+          "taskId": 1992,
+          "title": "Totally consume 500 Diamonds",
+          "cond1": 500,
+          "cond2": 0,
+          "target": 500,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 80160,
+              "name": "Novice Upgrade Shards",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3402055489.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80161,
+              "name": "Secondary Upgrade Shards",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1944621600.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80162,
+              "name": "Advance Upgrade Shards",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/347149300.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17041,
+              "name": "Skill Core Box",
+              "num": 5,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2829979900.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1993,
+          "title": "Totally consume 800 Diamonds",
+          "cond1": 800,
+          "cond2": 0,
+          "target": 800,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 80160,
+              "name": "Novice Upgrade Shards",
+              "num": 1,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3402055489.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80161,
+              "name": "Secondary Upgrade Shards",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1944621600.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80162,
+              "name": "Advance Upgrade Shards",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/347149300.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17041,
+              "name": "Skill Core Box",
+              "num": 5,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2829979900.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1994,
+          "title": "Totally consume 1200 Diamonds",
+          "cond1": 1200,
+          "cond2": 0,
+          "target": 1200,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 80160,
+              "name": "Novice Upgrade Shards",
+              "num": 2,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3402055489.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80161,
+              "name": "Secondary Upgrade Shards",
+              "num": 2,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1944621600.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80162,
+              "name": "Advance Upgrade Shards",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/347149300.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17041,
+              "name": "Skill Core Box",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2829979900.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1995,
+          "title": "Totally consume 2000 Diamonds",
+          "cond1": 2000,
+          "cond2": 0,
+          "target": 2000,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 50,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80168,
+              "name": "DNA Splicers",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3645421421.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17041,
+              "name": "Skill Core Box",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2829979900.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1996,
+          "title": "Totally consume 4000 Diamonds",
+          "cond1": 4000,
+          "cond2": 0,
+          "target": 4000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17060,
+              "name": "Random Gem Chest",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2121350209.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17066,
+              "name": "Support Skill Chest",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3481588551.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80198,
+              "name": "Z-Stamp",
+              "num": 10,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2872627931.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80207,
+              "name": "Meteorite Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3976651964.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1997,
+          "title": "Totally consume 8000 Diamonds",
+          "cond1": 8000,
+          "cond2": 0,
+          "target": 8000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17060,
+              "name": "Random Gem Chest",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2121350209.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17066,
+              "name": "Support Skill Chest",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3481588551.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80198,
+              "name": "Z-Stamp",
+              "num": 10,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2872627931.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80207,
+              "name": "Meteorite Shard",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3976651964.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1998,
+          "title": "Totally consume 16000 Diamonds",
+          "cond1": 16000,
+          "cond2": 0,
+          "target": 16000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17060,
+              "name": "Random Gem Chest",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2121350209.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17066,
+              "name": "Support Skill Chest",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3481588551.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80198,
+              "name": "Z-Stamp",
+              "num": 20,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2872627931.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80207,
+              "name": "Meteorite Shard",
+              "num": 20,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3976651964.png"
+            }
+          ]
+        },
+        {
+          "taskId": 1999,
+          "title": "Totally consume 24000 Diamonds",
+          "cond1": 24000,
+          "cond2": 0,
+          "target": 24000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17060,
+              "name": "Random Gem Chest",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2121350209.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17066,
+              "name": "Support Skill Chest",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3481588551.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80198,
+              "name": "Z-Stamp",
+              "num": 20,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2872627931.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80207,
+              "name": "Meteorite Shard",
+              "num": 20,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3976651964.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2000,
+          "title": "Totally consume 50000 Diamonds",
+          "cond1": 50000,
+          "cond2": 0,
+          "target": 50000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17060,
+              "name": "Random Gem Chest",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2121350209.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17066,
+              "name": "Support Skill Chest",
+              "num": 3,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3481588551.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80198,
+              "name": "Z-Stamp",
+              "num": 30,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2872627931.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 80207,
+              "name": "Meteorite Shard",
+              "num": 30,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3976651964.png"
+            }
+          ]
+        },
+        {
+          "taskId": 2001,
+          "title": "Totally consume 100000 Diamonds",
+          "cond1": 100000,
+          "cond2": 0,
+          "target": 100000,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 80518,
+              "name": "Base Stats Inherit Stone",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3683792606.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 5,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17053,
+              "name": "Master Hidden Machine (new)",
+              "num": 5,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "EVIPPackage",
+      "name": "VIP Value Set",
+      "desc": "During event player can buy equivalent vip giftpack with great benefit. Vips only",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 414,
+          "title": "VIP 0 Exclusive Value Set",
+          "cond1": 0,
+          "cond2": 1,
+          "target": 0,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 20,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            }
+          ]
+        },
+        {
+          "taskId": 415,
+          "title": "VIP 1 Exclusive Value Set",
+          "cond1": 1,
+          "cond2": 1,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 95,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            }
+          ]
+        },
+        {
+          "taskId": 416,
+          "title": "VIP 2 Exclusive Value Set",
+          "cond1": 2,
+          "cond2": 1,
+          "target": 2,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 20,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            }
+          ]
+        },
+        {
+          "taskId": 417,
+          "title": "VIP 3 Exclusive Value Set",
+          "cond1": 3,
+          "cond2": 1,
+          "target": 3,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 30,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 20,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            }
+          ]
+        },
+        {
+          "taskId": 418,
+          "title": "VIP 4 Exclusive Value Set",
+          "cond1": 4,
+          "cond2": 1,
+          "target": 4,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 6,
+              "name": "VIT",
+              "num": 40,
+              "quality": 2,
+              "iconKey": "icon_xin"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 14001,
+              "name": "Purple HP Roto",
+              "num": 50,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2067569709.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            }
+          ]
+        },
+        {
+          "taskId": 419,
+          "title": "VIP 5 Exclusive Value Set",
+          "cond1": 5,
+          "cond2": 1,
+          "target": 5,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17004,
+              "name": "Novice Elemental Box",
+              "num": 6,
+              "quality": 1,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3062017184.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10003,
+              "name": "Medium Exp Shard",
+              "num": 2,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/420973029.png"
+            }
+          ]
+        },
+        {
+          "taskId": 420,
+          "title": "VIP 6 Exclusive Value Set",
+          "cond1": 6,
+          "cond2": 1,
+          "target": 6,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 15002,
+              "name": "Lair Map",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1623462348.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17005,
+              "name": "Medium Elemental Box",
+              "num": 4,
+              "quality": 2,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/797611771.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10004,
+              "name": "Advance Exp Shard",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2803905483.png"
+            }
+          ]
+        },
+        {
+          "taskId": 421,
+          "title": "VIP 7 Exclusive Value Set",
+          "cond1": 7,
+          "cond2": 1,
+          "target": 7,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17011,
+              "name": "Rare Esoteric Machine",
+              "num": 1,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2269462211.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 2,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 10004,
+              "name": "Advance Exp Shard",
+              "num": 2,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2803905483.png"
+            }
+          ]
+        },
+        {
+          "taskId": 422,
+          "title": "VIP 8 Exclusive Value Set",
+          "cond1": 8,
+          "cond2": 1,
+          "target": 8,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 2,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 15002,
+              "name": "Lair Map",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1623462348.png"
+            }
+          ]
+        },
+        {
+          "taskId": 423,
+          "title": "VIP 9 Exclusive Value Set",
+          "cond1": 9,
+          "cond2": 1,
+          "target": 9,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 5,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 4,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 15002,
+              "name": "Lair Map",
+              "num": 3,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1623462348.png"
+            }
+          ]
+        },
+        {
+          "taskId": 424,
+          "title": "VIP 10 Exclusive Value Set",
+          "cond1": 10,
+          "cond2": 1,
+          "target": 10,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 5,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 6,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17017,
+              "name": "Epic Jewelry Box",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2394626943.png"
+            }
+          ]
+        },
+        {
+          "taskId": 425,
+          "title": "VIP 11 Exclusive Value Set",
+          "cond1": 11,
+          "cond2": 1,
+          "target": 11,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 8,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 6,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17017,
+              "name": "Epic Jewelry Box",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2394626943.png"
+            }
+          ]
+        },
+        {
+          "taskId": 426,
+          "title": "VIP 12 Exclusive Value Set",
+          "cond1": 12,
+          "cond2": 1,
+          "target": 12,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 5,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17017,
+              "name": "Epic Jewelry Box",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2394626943.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            }
+          ]
+        },
+        {
+          "taskId": 427,
+          "title": "VIP 13 Exclusive Value Set",
+          "cond1": 13,
+          "cond2": 1,
+          "target": 13,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17012,
+              "name": "Legendary Esoteric Machine",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3331571211.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70010,
+              "name": "Advanced Myst Ticket",
+              "num": 1,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1878536553.png"
+            }
+          ]
+        },
+        {
+          "taskId": 428,
+          "title": "VIP 14 Exclusive Value Set",
+          "cond1": 14,
+          "cond2": 1,
+          "target": 14,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70026,
+              "name": "Mega Evolve Stone",
+              "num": 10,
+              "quality": 4,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1385717746.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 8,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 429,
+          "title": "VIP 15 Exclusive Value Set",
+          "cond1": 15,
+          "cond2": 1,
+          "target": 15,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17018,
+              "name": "Legendary Jewelry Box",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3784066068.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 10,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 10,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 430,
+          "title": "VIP 16 Exclusive Value Set",
+          "cond1": 16,
+          "cond2": 1,
+          "target": 16,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 10,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 10,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 431,
+          "title": "VIP 17 Exclusive Value Set",
+          "cond1": 17,
+          "cond2": 1,
+          "target": 17,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 15,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 70005,
+              "name": "Attribute Training Stone",
+              "num": 10,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2684792585.png"
+            }
+          ]
+        },
+        {
+          "taskId": 432,
+          "title": "VIP 18 Exclusive Value Set",
+          "cond1": 18,
+          "cond2": 1,
+          "target": 18,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17018,
+              "name": "Legendary Jewelry Box",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3784066068.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 15,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            }
+          ]
+        },
+        {
+          "taskId": 433,
+          "title": "VIP 19 Exclusive Value Set",
+          "cond1": 19,
+          "cond2": 1,
+          "target": 19,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17018,
+              "name": "Legendary Jewelry Box",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3784066068.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 15,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            }
+          ]
+        },
+        {
+          "taskId": 434,
+          "title": "VIP 20 Exclusive Value Set",
+          "cond1": 20,
+          "cond2": 1,
+          "target": 20,
+          "rewards": [
+            {
+              "rewardType": 0,
+              "rewardId": 17018,
+              "name": "Legendary Jewelry Box",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/3784066068.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17013,
+              "name": "Epic Esoteric Machine",
+              "num": 2,
+              "quality": 5,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/2979289026.png"
+            },
+            {
+              "rewardType": 0,
+              "rewardId": 17006,
+              "name": "Advanced Elemental Box",
+              "num": 30,
+              "quality": 3,
+              "iconKey": "Giai_Ma_Assets/Bieu_Tuong_Tui_Do_Bags/1485668146.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "type": "Eshouji",
+      "name": "Collecting Fun",
+      "desc": "Catching appointed monsters are rewarded great!",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 7369,
+          "title": "Get Butterfree",
+          "cond1": 20643,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7370,
+          "title": "Get Raichu",
+          "cond1": 20413,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7371,
+          "title": "Get Venusaur",
+          "cond1": 20453,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7372,
+          "title": "Get Charizard",
+          "cond1": 20463,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7373,
+          "title": "Get Gengar",
+          "cond1": 20523,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 80,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7374,
+          "title": "Get Suicune",
+          "cond1": 20981,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7375,
+          "title": "Get Raikou",
+          "cond1": 20961,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7376,
+          "title": "Get Larvitar",
+          "cond1": 20741,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7377,
+          "title": "Get Red Gyarados",
+          "cond1": 20483,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 200,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7378,
+          "title": "Get Mewtwo",
+          "cond1": 20431,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7379,
+          "title": "Get Ho-Oh",
+          "cond1": 20051,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7380,
+          "title": "Get Dialga",
+          "cond1": 21041,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7381,
+          "title": "Get Palkia",
+          "cond1": 21051,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7382,
+          "title": "Get Solgaleo",
+          "cond1": 22031,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7383,
+          "title": "Get Lunala",
+          "cond1": 22041,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7384,
+          "title": "Get Deoxys",
+          "cond1": 21001,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7385,
+          "title": "Get Diancie",
+          "cond1": 21311,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7386,
+          "title": "Get Lugia",
+          "cond1": 20441,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7387,
+          "title": "Get Kyogre",
+          "cond1": 20561,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7388,
+          "title": "Get Giratina",
+          "cond1": 20591,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7389,
+          "title": "Get Groudon",
+          "cond1": 20951,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7390,
+          "title": "Get Tornadus",
+          "cond1": 21511,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7391,
+          "title": "Get Tapu Koko",
+          "cond1": 22071,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7392,
+          "title": "Get Tapu Lele",
+          "cond1": 22081,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7393,
+          "title": "Get Tapu Bulu",
+          "cond1": 22091,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7394,
+          "title": "Get Tapu Fini",
+          "cond1": 22101,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7395,
+          "title": "Get Genesect",
+          "cond1": 21561,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7396,
+          "title": "Get Zoroark",
+          "cond1": 22312,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7397,
+          "title": "Get Nihilego",
+          "cond1": 22111,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7398,
+          "title": "Get Stakataka",
+          "cond1": 22671,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 1250,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7399,
+          "title": "Get Shadow Mega Mewtwo X",
+          "cond1": 23062,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 2500,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7400,
+          "title": "Get Shadow Lugia",
+          "cond1": 23091,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 2500,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7401,
+          "title": "Get Shadow Dialga",
+          "cond1": 21044,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 2500,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7402,
+          "title": "Get Shadow Ho-Oh",
+          "cond1": 20054,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 2500,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        },
+        {
+          "taskId": 7403,
+          "title": "Get Nihilego",
+          "cond1": 23591,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 2,
+              "rewardId": 1,
+              "name": "Diamonds",
+              "num": 2500,
+              "quality": 4,
+              "iconKey": "icon_zuanshi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "type": "ETop",
+      "name": "Supreme VIP Title",
+      "desc": "Supreme VIP Title",
+      "isPermanent": true,
+      "spanMinutes": 0,
+      "tasks": [
+        {
+          "taskId": 347,
+          "title": "Supreme VIP Title",
+          "cond1": 0,
+          "cond2": 0,
+          "target": 1,
+          "rewards": [
+            {
+              "rewardType": 4,
+              "rewardId": 1019,
+              "name": "Extreme VIP",
+              "num": 1,
+              "quality": 5,
+              "iconKey": "banner:chenghao_zhizunvip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

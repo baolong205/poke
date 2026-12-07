@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedaichien - Trình Xem 511 Mô Hình Pokémon 3D + Animation & Tung Chiêu Thức (WebGL)</title>
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: #111827;
+            --bg-card-hover: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-gold: #fbbf24;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-red: #f87171;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg-dark) 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        header {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .header-container {
+            max-width: 1650px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.4px;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        .stats-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .stat-pill {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat-pill span.val {
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        /* 3D STAGE SECTION */
+        .stage-wrapper {
+            max-width: 1650px;
+            margin: 18px auto 12px;
+            padding: 0 24px;
+        }
+        .stage-card {
+            background: #09101f;
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+        }
+        .stage-topbar {
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stage-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .live-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        }
+        .stage-poke-name {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stage-poke-meta {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            font-family: Consolas, monospace;
+        }
+        .stage-controls {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .ctrl-btn {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+        .ctrl-btn:hover {
+            background: #334155;
+            border-color: var(--accent-blue);
+            color: #fff;
+        }
+        .ctrl-btn.active {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 530px;
+            background: radial-gradient(circle at 50% 42%, #1e3a5f 0%, #091326 60%, #050a14 100%);
+            user-select: none;
+        }
+        #webglCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: grab;
+        }
+        #webglCanvas:active {
+            cursor: grabbing;
+        }
+        .skill-banner-toast {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.5);
+            padding: 8px 22px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: #fff;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.22s ease;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-banner-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+        .canvas-overlay-help {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            pointer-events: none;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .canvas-overlay-help b {
+            color: var(--accent-gold);
+        }
+        .canvas-nav-arrows {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
+        }
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.82);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 20;
+            transition: opacity 0.2s;
+        }
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(56, 189, 248, 0.25);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* SKILL & ANIMATION DECK */
+        .skill-deck {
+            background: linear-gradient(180deg, #0b1325 0%, #0f172a 100%);
+            padding: 12px 18px;
+            border-top: 1px solid rgba(56, 189, 248, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .skill-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-buttons-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .deck-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 4px;
+        }
+        .anim-btn {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.81rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .anim-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+            color: #fff;
+            background: #1e293b;
+        }
+        .anim-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            border-color: #38bdf8;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+        }
+        .anim-btn.skill-atk {
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(12, 74, 110, 0.45);
+        }
+        .anim-btn.skill-atk:hover, .anim-btn.skill-atk.active {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+        }
+        .anim-btn.skill-ult {
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.65), rgba(220, 38, 38, 0.65));
+            border: 1px solid #fbbf24;
+            color: #fef08a;
+        }
+        .anim-btn.skill-ult:hover, .anim-btn.skill-ult.active {
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            color: #fff;
+            border-color: #fde047;
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.75);
+        }
+        .anim-btn.skill-combo {
+            background: linear-gradient(135deg, rgba(109, 40, 217, 0.7), rgba(219, 39, 119, 0.7));
+            border: 1px solid #c084fc;
+            color: #f5d0fe;
+        }
+        .anim-btn.skill-combo:hover, .anim-btn.skill-combo.active {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: #fff;
+            border-color: #f0abfc;
+            box-shadow: 0 0 22px rgba(192, 132, 252, 0.7);
+        }
+        .anim-playback-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .timeline-slider {
+            width: 130px;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+        }
+        .vfx-select {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 0.77rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .quick-poke-selector {
+            background: #0a0f1d;
+            padding: 9px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            align-items: center;
+        }
+        .quick-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            white-space: nowrap;
+            margin-right: 4px;
+        }
+        .quick-poke-btn {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .quick-poke-btn:hover {
+            background: #1e293b;
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+        .quick-poke-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff;
+            border-color: #38bdf8;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.45);
+        }
+
+        /* FILTER & SEARCH BAR */
+        .controls-bar {
+            max-width: 1650px;
+            margin: 16px auto 12px;
+            padding: 0 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.84rem;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-blue);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            border-color: #38bdf8;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            max-width: 440px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--text-main);
+            padding: 9px 14px 9px 38px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* POKEMON GRID */
+        main {
+            max-width: 1650px;
+            margin: 14px auto;
+            padding: 0 24px;
+        }
+        .result-count-bar {
+            margin-bottom: 12px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .poke-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 16px;
+        }
+        .poke-card {
+            background: rgba(17, 24, 39, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .poke-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+        .poke-card.selected {
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.3);
+        }
+        .card-preview {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: radial-gradient(circle at 50% 50%, #172554, #090d16);
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+        .poke-card:hover .card-preview img {
+            transform: scale(1.07);
+        }
+        .preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 13, 22, 0.88) 0%, transparent 45%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 8px 10px;
+        }
+        .idx-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--accent-gold);
+            font-weight: 800;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+        }
+        .cat-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .cat-Ba_Chu_Huyen_Thoai, .cat-Ba_Chu {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        .cat-Cu_Dai_Hoa {
+            background: rgba(239, 68, 68, 0.22);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
+        .cat-Mega {
+            background: rgba(167, 139, 250, 0.22);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.45);
+        }
+        .cat-Nguyen_Ban {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .play-3d-pill {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.71rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+        .card-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .poke-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .poke-mesh-id {
+            font-family: Consolas, monospace;
+            font-size: 0.74rem;
+            color: var(--accent-blue);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .poke-meta-row {
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="title-row">
+            <div>
+                <h1>POKEDAICHIEN - TRÌNH XEM 511 POKÉMON 3D + ANIMATION & TUNG CHIÊU THỨC</h1>
+                <div class="subtitle">Toàn bộ 511 mô hình Pokémon 3D kèm 7,179 chuyển động bộ xương (Skeletal Animation) & hiệu ứng tung chiêu thức 3D WebGL</div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-pill">Tổng Pokémon 3D: <span class="val">511 Loài</span></div>
+                <div class="stat-pill">Tổng Đòn Đánh & Animation: <span class="val">7,179 Clips</span></div>
+                <div class="stat-pill">Bá Chủ & Huyền Thoại: <span class="val">135</span></div>
+                <div class="stat-pill">Cự Đại Hóa: <span class="val">81</span></div>
+                <div class="stat-pill">Tiến Hóa Mega: <span class="val">34</span></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 3D INTERACTIVE WEBGL VIEWER -->
+<section class="stage-wrapper" id="stageSection">
+    <div class="stage-card">
+        <div class="stage-topbar">
+            <div class="stage-title-box">
+                <span class="live-badge">3D ANIMATION & SKILL</span>
+                <div>
+                    <div class="stage-poke-name" id="stagePokeTitle">Đang tải mô hình Pokémon 3D...</div>
+                    <div class="stage-poke-meta" id="stagePokeMeta">Chọn chiêu thức bên dưới để xem Pokémon tung đòn tấn công 3D</div>
+                </div>
+            </div>
+            <div class="stage-controls">
+                <button class="ctrl-btn" onclick="resetCamera()">🎯 Góc Nhin Chuẩn</button>
+                <button class="ctrl-btn" id="btnAutoRotate" onclick="toggleAutoRotate()">🔄 Tự Xoay 360°</button>
+                <button class="ctrl-btn active" id="btnVfx" onclick="toggleVfx()">✨ Hiệu Ứng Chiêu 3D</button>
+                <button class="ctrl-btn active" id="btnPedestal" onclick="togglePedestal()">💿 Bệ Đứng 3D</button>
+                <button class="ctrl-btn" id="btnWireframe" onclick="toggleWireframe()">🕸️ Khung Dây</button>
+                <button class="ctrl-btn" onclick="zoomCamera(0.82)">➕ Phóng To</button>
+                <button class="ctrl-btn" onclick="zoomCamera(1.22)">➖ Thu Nhỏ</button>
+                <a class="ctrl-btn" id="btnDownloadGlb" href="#" download>⬇️ Tải .GLB (Có Anim)</a>
+                <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Toàn Màn Hình</button>
+            </div>
+        </div>
+
+        <div class="canvas-container" id="canvasContainer">
+            <canvas id="webglCanvas"></canvas>
+            <div class="skill-banner-toast" id="skillToast">⚡ Đang tung tuyệt kỹ!</div>
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <div id="loadingText" style="font-weight:700; color:#38bdf8;">Đang dựng mô hình Pokémon 3D, Bộ Xương & Chiêu Thức...</div>
+            </div>
+            <div class="canvas-overlay-help">
+                <span>🖱️ <b>Chuột trái + Kéo:</b> Xoay 360°</span>
+                <span>🖱️ <b>Chuột phải + Kéo:</b> Di chuyển (Pan)</span>
+                <span>🖱️ <b>Con lăn:</b> Zoom</span>
+                <span>⌨️ <b>Phím 1-4:</b> Tung Chiêu 1-4 | <b>Phím C:</b> Combo Liên Hoàn | <b>Space:</b> Tạm dừng</span>
+            </div>
+            <div class="canvas-nav-arrows">
+                <button class="ctrl-btn" onclick="stepPokemon(-1)">◀ Pokémon Trước</button>
+                <button class="ctrl-btn" onclick="stepPokemon(1)">Pokémon Tiếp ▶</button>
+            </div>
+        </div>
+
+        <!-- SKILL & ANIMATION CONTROLLER DECK -->
+        <div class="skill-deck">
+            <div class="skill-row">
+                <div class="skill-buttons-group" id="animButtonsBar">
+                    <span class="deck-label">⚔️ Chiêu Thức & Hành Động:</span>
+                </div>
+                <div class="anim-playback-tools">
+                    <button class="ctrl-btn" id="btnPlayPause" onclick="toggleAnimPlay()">⏸️ Tạm Dừng</button>
+                    <button class="ctrl-btn" id="btnLoopSkill" onclick="toggleLoopSkill()" title="Khi tắt: Tung chiêu xong sẽ tự trở về tư thế Đứng Chiến Đấu (Idle)">🔁 Tự Về Idle Sau Khi Tung Chiêu</button>
+                    <input type="range" id="animTimeline" class="timeline-slider" min="0" max="1000" value="0" oninput="scrubTimeline(this.value)">
+                    <span id="animTimeLabel" style="font-family:Consolas,monospace; font-size:0.76rem; color:#94a3b8; min-width:82px;">0.00 / 0.00s</span>
+                    <select id="animSpeedSelect" class="vfx-select" onchange="setAnimSpeed(this.value)">
+                        <option value="0.5">🐢 Tốc độ 0.5x (Slow-Mo)</option>
+                        <option value="1.0" selected>⚡ Tốc độ 1.0x (Chuẩn)</option>
+                        <option value="1.35">🔥 Tốc độ 1.35x (Nhanh)</option>
+                    </select>
+                    <select id="vfxThemeSelect" class="vfx-select" onchange="setVfxTheme(this.value)">
+                        <option value="auto">🎨 Hệ Hiệu Ứng: Tự Động</option>
+                        <option value="thunder">⚡ Hệ Lôi Điện (Thunder Gold)</option>
+                        <option value="fire">🔥 Hệ Hỏa Long (Blaze Red)</option>
+                        <option value="water">🌊 Hệ Thủy / Băng (Aqua Cyan)</option>
+                        <option value="psychic">🔮 Hệ Tâm Linh / Hắc Ám (Void Purple)</option>
+                        <option value="dragon">🐉 Hệ Long / Mộc (Emerald Green)</option>
+                        <option value="divine">✨ Hệ Thần Thánh (Arcane Gold-Cyan)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-poke-selector" id="quickSelectorBar">
+            <span class="quick-label">⭐ Nổi Bật:</span>
+        </div>
+    </div>
+</section>
+
+<!-- FILTER TABS & SEARCH -->
+<div class="controls-bar">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">🌐 Tất Cả (511)</button>
+        <button class="tab-btn" onclick="filterCategory('Ba_Chu_Huyen_Thoai', this)">👑 Bá Chủ & Huyền Thoại (135)</button>
+        <button class="tab-btn" onclick="filterCategory('Cu_Dai_Hoa', this)">⚡ Cự Đại Hóa / Dynamax (81)</button>
+        <button class="tab-btn" onclick="filterCategory('Mega', this)">🧬 Tiến Hóa Mega (34)</button>
+        <button class="tab-btn" onclick="filterCategory('Nguyen_Ban', this)">⚔️ Pokémon Chiến Đấu (261)</button>
+    </div>
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm tên Pokémon (Pikachu, Mewtwo, Rayquaza, Charizard, HT_M_...)" oninput="applyFilters()">
+    </div>
+</div>
+
+<main>
+    <div class="result-count-bar">
+        <span id="resultCountText">Hiển thị 511 mô hình Pokémon 3D</span>
+        <span>💡 Nhấn vào thẻ Pokémon để nạp lên sân khấu 3D, sau đó nhấn các nút Chiêu 1, Chiêu 2, Chiêu 3, Tuyệt Kỹ Nộ hoặc Combo Liên Hoàn</span>
+    </div>
+    <div class="poke-grid" id="pokeGrid"></div>
+</main>
+
+<script>
+const pokemonData = [{"id":1,"poke_id":"0001_HT_M_ABaiGuai","mesh_name":"HT_M_ABaiGuai","display_name":"ABaiGuai","category":"Nguyen_Ban","cat_label":"Pokémon Chiến Đấu","upk":"1431796973.upk","verts":776,"tris":1006,"tex_count":1,"glb_size_kb":438.3,"glb_path":"C:\\Users\\Admin\\Downloads\\Pokedaichien\\Pokemon_3D_Web\\glb\\0001_HT_M_ABaiGuai.glb","js_rel":"Pokemon_3D_Web/js_data/0001_HT_M_ABaiGuai.js","preview_rel":"Pokemon_3D_Web/previews/0001_HT_M_ABaiGuai.png","anims":["Run","win","UnderAttack","stun_start","stun_loop","stun_end","Skill_D","Skill_C","Skill_B","Skill_A","Idle_A","Dead","Walk"]}];
+
+let currentCategory = 'all';
+let activePokeId = null;
+let filteredList = [...pokemonData];
+
+const featuredMeshes = [
+    "HT_M_BZXiaoZhiPiKaQiu",
+    "HT_M_AnHeiChaoMengX",
+    "HT_M_BZMegaLieKongZuo",
+    "HT_M_PenHuoLongXiaoZhiBan",
+    "HT_M_XiaoZhiJiaHeRengWa",
+    "HT_M_AErZhouSi",
+    "HT_M_JDBZJianZhiWang",
+    "HT_M_DunZhiWang",
+    "HT_M_BZPaLuQiYa",
+    "HT_M_BZQiYuanQiLaDiNa",
+    "HT_M_ZhuLanBanLieYaoLuSha",
+    "HT_M_MeGaBaoLiLongHong",
+    "HT_M_JDGMLvGangLong",
+    "HT_M_BZDaiOuQiXiSiFangYuXing"
+];
+
+// Friendly Vietnamese labels & styles for animations
+const ANIM_META = {
+    "Idle_A":      { label: "🧘 Đứng Chiến Đấu (Idle)", cls: "", isSkill: false, vfxLevel: 0 },
+    "Run":         { label: "🏃 Chạy Nhanh (Run)", cls: "", isSkill: false, vfxLevel: 0 },
+    "Walk":        { label: "🚶 Đi Bộ (Walk)", cls: "", isSkill: false, vfxLevel: 0 },
+    "Skill_A":     { label: "⚡ Chiêu 1: Đòn Cơ Bản (Skill A)", cls: "skill-atk", isSkill: true, vfxLevel: 1 },
+    "Skill_B":     { label: "🔥 Chiêu 2: Kỹ Năng (Skill B)", cls: "skill-atk", isSkill: true, vfxLevel: 2 },
+    "Skill_C":     { label: "💥 Chiêu 3: Đặc Biệt (Skill C)", cls: "skill-atk", isSkill: true, vfxLevel: 3 },
+    "Skill_D":     { label: "🌟 TUYỆT KỸ NỘ / ULTIMATE (Skill D)", cls: "skill-ult", isSkill: true, vfxLevel: 4 },
+    "win":         { label: "🏆 Chiến Thắng (Win)", cls: "", isSkill: true, vfxLevel: 2 },
+    "UnderAttack": { label: "💢 Trúng Đòn (Hit)", cls: "", isSkill: true, vfxLevel: 0 },
+    "stun_loop":   { label: "💫 Choáng (Stun)", cls: "", isSkill: false, vfxLevel: 0 },
+    "Dead":        { label: "💀 Ngất Xỉu (Dead)", cls: "", isSkill: true, vfxLevel: 0 }
+};
+
+const ANIM_ORDER = ["Idle_A", "Run", "Walk", "Skill_A", "Skill_B", "Skill_C", "Skill_D", "win", "UnderAttack", "stun_loop", "Dead"];
+
+// Elemental color palettes (Primary RGB, Secondary RGB)
+const VFX_PALETTES = {
+    thunder: { p: [1.0, 0.85, 0.15], s: [0.35, 0.85, 1.0], name: "Lôi Điện" },
+    fire:    { p: [1.0, 0.32, 0.08], s: [1.0, 0.78, 0.15], name: "Hỏa Viêm" },
+    water:   { p: [0.15, 0.78, 1.0], s: [0.45, 0.95, 1.0], name: "Thủy Băng" },
+    psychic: { p: [0.75, 0.25, 1.0], s: [1.0, 0.25, 0.72], name: "Tâm Linh / Hắc Ám" },
+    dragon:  { p: [0.15, 0.92, 0.55], s: [1.0, 0.35, 0.35], name: "Long / Mộc" },
+    divine:  { p: [1.0, 0.88, 0.35], s: [0.38, 0.92, 1.0], name: "Thần Thánh" }
+};
+
+// ============================================================================
+// NATIVE WEBGL 3D SKINNED ANIMATION + 3D SKILL VFX RENDERER
+// ============================================================================
+const canvas = document.getElementById('webglCanvas');
+const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+const extUint = gl ? gl.getExtension('OES_element_index_uint') : null;
+
+let shaderProgram = null;
+let drawCalls = [];
+let pedestalCalls = [];
+let activeTextures = [];
+let whiteSolidTex = null;
+
+// Scene Graph & Skeletal Animation State
+let sceneNodes = [];
+let sceneRootIndices = [];
+let sceneSkins = [];
+let parsedAnimations = [];
+let currentAnim = null;
+let animTime = 0;
+let animPlaying = true;
+let animSpeed = 1.0;
+let returnToIdleAfterSkill = true;
+let comboQueue = [];
+let lastFrameTs = performance.now();
+
+// Skill VFX State (Real In-Game UPK VFX + Fallback)
+let vfxEnabled = true;
+let vfxThemeMode = 'auto';
+let activeVfxPalette = VFX_PALETTES.thunder;
+let activeSkillVfx = null; // { name, level: 1..4, time: 0, duration: 1.5 }
+let realVfxTextures = [];
+let realVfxMeshes = {};
+let realVfxSkills = {};
+let unitQuadGeo = null;
+let unitCylinderGeo = null;
+let unitRingGeo = null;
+let unitSphereGeo = null;
+
+// Orbit Camera State
+let camYaw = 0.25;
+let camPitch = 0.20;
+let camDist = 3.5;
+let camTarget = [0, 0.8, 0];
+let sceneCenter = [0, 0.8, 0];
+let sceneRadius = 1.6;
+let sceneMinY = 0.0;
+let autoRotate = false;
+let wireframeMode = false;
+let showPedestal = true;
+
+const VS_SRC = `
+attribute vec3 aPos;
+attribute vec3 aNorm;
+attribute vec2 aUV;
+uniform mat4 uMVP;
+uniform mat4 uModel;
+uniform vec2 uUVScale;
+uniform vec2 uUVOffset;
+varying vec3 vNorm;
+varying vec2 vUV;
+void main() {
+    gl_Position = uMVP * vec4(aPos, 1.0);
+    vNorm = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * aNorm;
+    vUV = aUV * uUVScale + uUVOffset;
+}
+`;
+
+const FS_SRC = `
+precision mediump float;
+varying vec3 vNorm;
+varying vec2 vUV;
+uniform sampler2D uTex;
+uniform vec4 uBaseColor;
+uniform float uAlphaCutoff;
+uniform int uUnlit;
+void main() {
+    vec4 texRaw = texture2D(uTex, vUV);
+    vec4 texCol = texRaw * uBaseColor;
+    if (texCol.a < uAlphaCutoff) discard;
+    if (uUnlit == 1) {
+        float lum = max(max(texRaw.r, texRaw.g), texRaw.b);
+        float soft = smoothstep(0.08, 0.52, lum);
+        gl_FragColor = vec4(texCol.rgb * soft, texCol.a * soft);
+        return;
+    }
+    vec3 N = normalize(vNorm);
+    vec3 L1 = normalize(vec3(0.45, 0.85, 0.65));
+    vec3 L2 = normalize(vec3(-0.6, 0.4, -0.5));
+    float diff1 = max(dot(N, L1), 0.0);
+    float diff2 = max(dot(N, L2), 0.0);
+    float light = 0.56 + 0.42 * diff1 + 0.16 * diff2;
+    gl_FragColor = vec4(texCol.rgb * light, texCol.a);
+}
+`;
+
+function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+}
+
+function initWebGL() {
+    if (!gl) return;
+    const vs = compileShader(gl.VERTEX_SHADER, VS_SRC);
+    const fs = compileShader(gl.FRAGMENT_SHADER, FS_SRC);
+    shaderProgram = gl.createProgram();
+    gl.attachShader(shaderProgram, vs);
+    gl.attachShader(shaderProgram, fs);
+    gl.linkProgram(shaderProgram);
+    gl.useProgram(shaderProgram);
+
+    shaderProgram.aPos = gl.getAttribLocation(shaderProgram, 'aPos');
+    shaderProgram.aNorm = gl.getAttribLocation(shaderProgram, 'aNorm');
+    shaderProgram.aUV = gl.getAttribLocation(shaderProgram, 'aUV');
+    shaderProgram.uMVP = gl.getUniformLocation(shaderProgram, 'uMVP');
+    shaderProgram.uModel = gl.getUniformLocation(shaderProgram, 'uModel');
+    shaderProgram.uTex = gl.getUniformLocation(shaderProgram, 'uTex');
+    shaderProgram.uBaseColor = gl.getUniformLocation(shaderProgram, 'uBaseColor');
+    shaderProgram.uAlphaCutoff = gl.getUniformLocation(shaderProgram, 'uAlphaCutoff');
+    shaderProgram.uUnlit = gl.getUniformLocation(shaderProgram, 'uUnlit');
+    shaderProgram.uUVScale = gl.getUniformLocation(shaderProgram, 'uUVScale');
+    shaderProgram.uUVOffset = gl.getUniformLocation(shaderProgram, 'uUVOffset');
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    buildVfxUnitGeometries();
+    setupInputEvents();
+    requestAnimationFrame(renderLoop);
+}
+
+function createSolidTexture(r, g, b, a) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([r, g, b, a]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    activeTextures.push(tex);
+    return tex;
+}
+
+function uploadStaticGeo(pos, norm, uv, idx) {
+    const posBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    const normBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+    const uvBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    const idxBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return { posBuf, normBuf, uvBuf, idxBuf, count: idx.length, indexType: gl.UNSIGNED_SHORT };
+}
+
+function buildVfxUnitGeometries() {
+    // 1. Unit flat ring (inner 0.85, outer 1.0) on XZ plane
+    const segs = 40;
+    const rPos = [], rNorm = [], rUV = [], rIdx = [];
+    for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const c = Math.cos(a), s = Math.sin(a);
+        rPos.push(c * 0.84, 0, s * 0.84, c * 1.0, 0, s * 1.0);
+        rNorm.push(0, 1, 0, 0, 1, 0);
+        rUV.push(0, 0, 1, 1);
+        if (i < segs) {
+            const b = i * 2;
+            rIdx.push(b, b+1, b+2, b+1, b+3, b+2);
+        }
+    }
+    unitRingGeo = uploadStaticGeo(rPos, rNorm, rUV, rIdx);
+
+    // 2. Unit open cylinder (radius 1, height -0.5..+0.5 along Y)
+    const cPos = [], cNorm = [], cUV = [], cIdx = [];
+    for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const c = Math.cos(a), s = Math.sin(a);
+        cPos.push(c, -0.5, s, c, 0.5, s);
+        cNorm.push(c, 0, s, c, 0, s);
+        cUV.push(i/segs, 0, i/segs, 1);
+        if (i < segs) {
+            const b = i * 2;
+            cIdx.push(b, b+1, b+2, b+1, b+3, b+2);
+        }
+    }
+    unitCylinderGeo = uploadStaticGeo(cPos, cNorm, cUV, cIdx);
+
+    // 3. Unit low-poly energy crystal / sphere (radius 1)
+    const sPos = [], sNorm = [], sUV = [], sIdx = [];
+    const lat = 10, lon = 16;
+    for (let i = 0; i <= lat; i++) {
+        const th = (i / lat) * Math.PI;
+        const sinT = Math.sin(th), cosT = Math.cos(th);
+        for (let j = 0; j <= lon; j++) {
+            const ph = (j / lon) * Math.PI * 2;
+            const x = sinT * Math.cos(ph), y = cosT, z = sinT * Math.sin(ph);
+            sPos.push(x, y, z);
+            sNorm.push(x, y, z);
+            sUV.push(j/lon, i/lat);
+        }
+    }
+    for (let i = 0; i < lat; i++) {
+        for (let j = 0; j < lon; j++) {
+            const f = i * (lon + 1) + j;
+            const s = f + lon + 1;
+            sIdx.push(f, s, f + 1, s, s + 1, f + 1);
+        }
+    }
+    unitSphereGeo = uploadStaticGeo(sPos, sNorm, sUV, sIdx);
+
+    // 4. Unit billboard quad (-0.5..+0.5 XY) for real sprite ParticleSystems
+    unitQuadGeo = uploadStaticGeo(
+        [-0.5, -0.5, 0,  0.5, -0.5, 0,  0.5, 0.5, 0,  -0.5, 0.5, 0],
+        [0, 0, 1,  0, 0, 1,  0, 0, 1,  0, 0, 1],
+        [0, 1,  1, 1,  1, 0,  0, 0],
+        [0, 1, 2,  0, 2, 3]
+    );
+}
+
+function buildPedestalBuffers(radius, yPos, cx = 0, cz = 0) {
+    pedestalCalls = [];
+    const segs = 48;
+    const rOuter = radius * 0.72;
+    const rInner = radius * 0.56;
+
+    const discPos = [cx, yPos - 0.004, cz];
+    const discNorm = [0, 1, 0];
+    const discUV = [0.5, 0.5];
+    const discIdx = [];
+    for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        discPos.push(cx + Math.cos(a) * rOuter, yPos - 0.004, cz + Math.sin(a) * rOuter);
+        discNorm.push(0, 1, 0);
+        discUV.push(0.5, 0.5);
+        if (i < segs) discIdx.push(0, i + 1, i + 2);
+    }
+    const g1 = uploadStaticGeo(discPos, discNorm, discUV, discIdx);
+    pedestalCalls.push({
+        ...g1, modelMat: mat4Identity(), tex: whiteSolidTex,
+        baseColor: [0.08, 0.22, 0.42, 1.0], alphaCutoff: 0.0, unlit: 1
+    });
+
+    const ringPos = [], ringNorm = [], ringUV = [], ringIdx = [];
+    for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const c = Math.cos(a), s = Math.sin(a);
+        ringPos.push(cx + c * rInner, yPos - 0.001, cz + s * rInner, cx + c * (rInner * 1.06), yPos - 0.001, cz + s * (rInner * 1.06));
+        ringNorm.push(0, 1, 0, 0, 1, 0);
+        ringUV.push(0, 0, 1, 1);
+        if (i < segs) {
+            const b = i * 2;
+            ringIdx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+        }
+    }
+    const g2 = uploadStaticGeo(ringPos, ringNorm, ringUV, ringIdx);
+    pedestalCalls.push({
+        ...g2, modelMat: mat4Identity(), tex: whiteSolidTex,
+        baseColor: [0.22, 0.74, 0.97, 1.0], alphaCutoff: 0.0, unlit: 1
+    });
+}
+
+// Matrix & Quaternion Helpers
+function mat4Identity() {
+    return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+}
+function mat4Multiply(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+        const b0 = b[c*4+0], b1 = b[c*4+1], b2 = b[c*4+2], b3 = b[c*4+3];
+        out[c*4+0] = a[0]*b0 + a[4]*b1 + a[8]*b2 + a[12]*b3;
+        out[c*4+1] = a[1]*b0 + a[5]*b1 + a[9]*b2 + a[13]*b3;
+        out[c*4+2] = a[2]*b0 + a[6]*b1 + a[10]*b2 + a[14]*b3;
+        out[c*4+3] = a[3]*b0 + a[7]*b1 + a[11]*b2 + a[15]*b3;
+    }
+    return out;
+}
+function mat4Perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy / 2);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, (2 * far * near) * nf, 0
+    ]);
+}
+function mat4LookAt(eye, center, up) {
+    let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+    let len = Math.hypot(zx, zy, zz) || 1;
+    zx /= len; zy /= len; zz /= len;
+    let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    len = Math.hypot(xx, xy, xz) || 1;
+    xx /= len; xy /= len; xz /= len;
+    let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return new Float32Array([
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx*eye[0] + xy*eye[1] + xz*eye[2]),
+        -(yx*eye[0] + yy*eye[1] + yz*eye[2]),
+        -(zx*eye[0] + zy*eye[1] + zz*eye[2]),
+        1
+    ]);
+}
+function mat4FromTRS(t, q, s) {
+    const x = q[0], y = q[1], z = q[2], w = q[3];
+    const x2 = x + x, y2 = y + y, z2 = z + z;
+    const xx = x * x2, xy = x * y2, xz = x * z2;
+    const yy = y * y2, yz = y * z2, zz = z * z2;
+    const wx = w * x2, wy = w * y2, wz = w * z2;
+    const sx = s[0], sy = s[1], sz = s[2];
+    return new Float32Array([
+        (1 - (yy + zz)) * sx, (xy + wz) * sx, (xz - wy) * sx, 0,
+        (xy - wz) * sy, (1 - (xx + zz)) * sy, (yz + wx) * sy, 0,
+        (xz + wy) * sz, (yz - wx) * sz, (1 - (xx + yy)) * sz, 0,
+        t[0], t[1], t[2], 1
+    ]);
+}
+function quatSlerp(a, b, t) {
+    let ax = a[0], ay = a[1], az = a[2], aw = a[3];
+    let bx = b[0], by = b[1], bz = b[2], bw = b[3];
+    let cosom = ax * bx + ay * by + az * bz + aw * bw;
+    if (cosom < 0.0) {
+        cosom = -cosom;
+        bx = -bx; by = -by; bz = -bz; bw = -bw;
+    }
+    let scale0, scale1;
+    if (1.0 - cosom > 0.0001) {
+        const omega = Math.acos(Math.min(1.0, cosom));
+        const sinom = Math.sin(omega);
+        scale0 = Math.sin((1.0 - t) * omega) / sinom;
+        scale1 = Math.sin(t * omega) / sinom;
+    } else {
+        scale0 = 1.0 - t;
+        scale1 = t;
+    }
+    const rx = scale0 * ax + scale1 * bx;
+    const ry = scale0 * ay + scale1 * by;
+    const rz = scale0 * az + scale1 * bz;
+    const rw = scale0 * aw + scale1 * bw;
+    const len = Math.hypot(rx, ry, rz, rw) || 1.0;
+    return [rx / len, ry / len, rz / len, rw / len];
+}
+
+// Orbit Controls & Keyboard Shortcuts
+function setupInputEvents() {
+    let dragging = false;
+    let dragButton = 0;
+    let lastX = 0, lastY = 0;
+
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('mousedown', e => {
+        dragging = true;
+        dragButton = e.button;
+        lastX = e.clientX;
+        lastY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => dragging = false);
+    window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        if (dragButton === 0 && !e.shiftKey) {
+            camYaw -= dx * 0.008;
+            camPitch = Math.max(-1.45, Math.min(1.48, camPitch + dy * 0.008));
+        } else {
+            const panSpeed = camDist * 0.0014;
+            const rightX = Math.cos(camYaw), rightZ = -Math.sin(camYaw);
+            camTarget[0] -= rightX * dx * panSpeed;
+            camTarget[2] -= rightZ * dx * panSpeed;
+            camTarget[1] += dy * panSpeed;
+        }
+    });
+    canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.12 : 0.89;
+        camDist = Math.max(sceneRadius * 0.25, Math.min(sceneRadius * 12.0, camDist * factor));
+    }, { passive: false });
+
+    window.addEventListener('keydown', e => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (e.code === 'Space') { e.preventDefault(); toggleAnimPlay(); }
+        else if (e.key === '1') triggerNamedAnim('Skill_A');
+        else if (e.key === '2') triggerNamedAnim('Skill_B');
+        else if (e.key === '3') triggerNamedAnim('Skill_C');
+        else if (e.key === '4') triggerNamedAnim('Skill_D');
+        else if (e.key.toLowerCase() === 'c') playFullCombo();
+    });
+}
+
+function resetCamera() {
+    camTarget = [...sceneCenter];
+    camYaw = 0.25;
+    camPitch = 0.20;
+    camDist = sceneRadius * 2.2;
+}
+function zoomCamera(factor) {
+    camDist = Math.max(sceneRadius * 0.25, Math.min(sceneRadius * 12.0, camDist * factor));
+}
+function toggleAutoRotate() {
+    autoRotate = !autoRotate;
+    document.getElementById('btnAutoRotate').classList.toggle('active', autoRotate);
+}
+function toggleVfx() {
+    vfxEnabled = !vfxEnabled;
+    document.getElementById('btnVfx').classList.toggle('active', vfxEnabled);
+}
+function togglePedestal() {
+    showPedestal = !showPedestal;
+    document.getElementById('btnPedestal').classList.toggle('active', showPedestal);
+}
+function toggleWireframe() {
+    wireframeMode = !wireframeMode;
+    document.getElementById('btnWireframe').classList.toggle('active', wireframeMode);
+}
+function toggleFullscreen() {
+    const el = document.getElementById('stageSection');
+    if (!document.fullscreenElement) el.requestFullscreen().catch(() => {});
+    else document.exitFullscreen();
+}
+
+function base64ToArrayBuffer(b64) {
+    const binStr = atob(b64);
+    const len = binStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+    return bytes.buffer;
+}
+
+window.onPokemonGlbLoaded = async function(pokeId, b64Data) {
+    if (pokeId !== activePokeId) return;
+    try {
+        const buffer = base64ToArrayBuffer(b64Data);
+        await parseAndUploadGLB(buffer);
+        document.getElementById('loadingOverlay').classList.add('hidden');
+    } catch (err) {
+        console.error("GLB parse error:", err);
+        document.getElementById('loadingText').textContent = "Lỗi giải mã GLB: " + err.message;
+    }
+};
+
+async function parseAndUploadGLB(arrayBuffer) {
+    drawCalls = [];
+    pedestalCalls = [];
+    for (const t of activeTextures) gl.deleteTexture(t);
+    activeTextures = [];
+    whiteSolidTex = createSolidTexture(255, 255, 255, 255);
+
+    const dv = new DataView(arrayBuffer);
+    if (dv.getUint32(0, true) !== 0x46546C67) throw new Error("Invalid GLB magic");
+
+    const jsonLen = dv.getUint32(12, true);
+    const gltf = JSON.parse(new TextDecoder('utf-8').decode(new Uint8Array(arrayBuffer, 20, jsonLen)));
+    const binOffset = 20 + jsonLen + 8;
+
+    function getAccessorData(accIdx) {
+        if (accIdx === undefined || accIdx === null) return null;
+        const acc = gltf.accessors[accIdx];
+        const bv = gltf.bufferViews[acc.bufferView];
+        const byteOffset = binOffset + (bv.byteOffset || 0) + (acc.byteOffset || 0);
+        const numComps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[acc.type] || 1;
+        const count = acc.count * numComps;
+        let arr = null;
+        if (acc.componentType === 5126) arr = new Float32Array(arrayBuffer, byteOffset, count);
+        else if (acc.componentType === 5123) arr = new Uint16Array(arrayBuffer, byteOffset, count);
+        else if (acc.componentType === 5125) arr = new Uint32Array(arrayBuffer, byteOffset, count);
+        else if (acc.componentType === 5121) arr = new Uint8Array(arrayBuffer, byteOffset, count);
+        if (acc.normalized && acc.componentType === 5121 && arr) {
+            const fArr = new Float32Array(count);
+            for (let i = 0; i < count; i++) fArr[i] = arr[i] / 255.0;
+            return fArr;
+        }
+        if (acc.normalized && acc.componentType === 5123 && arr) {
+            const fArr = new Float32Array(count);
+            for (let i = 0; i < count; i++) fArr[i] = arr[i] / 65535.0;
+            return fArr;
+        }
+        return arr;
+    }
+
+    // Load textures
+    const glTextures = [];
+    if (gltf.images && gltf.images.length > 0) {
+        const loadedImgs = await Promise.all(gltf.images.map(imgDef => new Promise(resolve => {
+            if (imgDef.bufferView !== undefined) {
+                const bv = gltf.bufferViews[imgDef.bufferView];
+                const imgBytes = new Uint8Array(arrayBuffer, binOffset + (bv.byteOffset || 0), bv.byteLength);
+                const blob = new Blob([imgBytes], { type: imgDef.mimeType || 'image/png' });
+                const url = URL.createObjectURL(blob);
+                const image = new Image();
+                image.onload = () => {
+                    const tex = gl.createTexture();
+                    gl.bindTexture(gl.TEXTURE_2D, tex);
+                    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+                    const isPOT = (image.width & (image.width - 1)) === 0 && (image.height & (image.height - 1)) === 0;
+                    if (isPOT) {
+                        gl.generateMipmap(gl.TEXTURE_2D);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+                    } else {
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                    }
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    URL.revokeObjectURL(url);
+                    activeTextures.push(tex);
+                    resolve(tex);
+                };
+                image.onerror = () => { URL.revokeObjectURL(url); resolve(whiteSolidTex); };
+                image.src = url;
+            } else resolve(whiteSolidTex);
+        })));
+        if (gltf.textures) {
+            for (const tDef of gltf.textures) glTextures.push(loadedImgs[tDef.source] || whiteSolidTex);
+        }
+    }
+
+    // Parse Scene Nodes
+    sceneNodes = (gltf.nodes || []).map(n => ({
+        name: n.name || '',
+        children: n.children || [],
+        mesh: n.mesh,
+        skin: n.skin,
+        baseT: n.translation ? [...n.translation] : [0, 0, 0],
+        baseR: n.rotation ? [...n.rotation] : [0, 0, 0, 1],
+        baseS: n.scale ? [...n.scale] : [1, 1, 1],
+        curT: n.translation ? [...n.translation] : [0, 0, 0],
+        curR: n.rotation ? [...n.rotation] : [0, 0, 0, 1],
+        curS: n.scale ? [...n.scale] : [1, 1, 1],
+        worldMat: mat4Identity()
+    }));
+    const sceneDef = gltf.scenes ? gltf.scenes[gltf.scene || 0] : { nodes: [0] };
+    sceneRootIndices = sceneDef.nodes || [0];
+
+    // Parse Skins
+    sceneSkins = (gltf.skins || []).map(s => {
+        const ibmRaw = getAccessorData(s.inverseBindMatrices);
+        const ibms = [];
+        for (let i = 0; i < s.joints.length; i++) {
+            ibms.push(ibmRaw ? new Float32Array(ibmRaw.buffer, ibmRaw.byteOffset + i * 64, 16) : mat4Identity());
+        }
+        return {
+            joints: s.joints,
+            ibms,
+            jointMats: s.joints.map(() => mat4Identity())
+        };
+    });
+
+    // Parse Animations
+    parsedAnimations = (gltf.animations || []).map(a => {
+        let duration = 0;
+        const samplers = a.samplers.map(s => {
+            const input = getAccessorData(s.input);
+            const output = getAccessorData(s.output);
+            if (input && input.length > 0 && input[input.length - 1] > duration) {
+                duration = input[input.length - 1];
+            }
+            return { input, output, interpolation: s.interpolation || 'LINEAR' };
+        });
+        const channels = a.channels.map(c => ({
+            sampler: samplers[c.sampler],
+            nodeIdx: c.target.node,
+            path: c.target.path
+        }));
+        return { name: a.name || 'Anim', duration: Math.max(duration, 0.033), channels };
+    });
+
+    // Build DrawCalls for all mesh nodes
+    for (let nIdx = 0; nIdx < sceneNodes.length; nIdx++) {
+        const node = sceneNodes[nIdx];
+        if (node.mesh === undefined) continue;
+        const mesh = gltf.meshes[node.mesh];
+        for (const prim of mesh.primitives) {
+            const basePos = getAccessorData(prim.attributes.POSITION);
+            if (!basePos) continue;
+            const baseNorm = getAccessorData(prim.attributes.NORMAL);
+            const uvArr = getAccessorData(prim.attributes.TEXCOORD_0);
+            const jointsArr = getAccessorData(prim.attributes.JOINTS_0);
+            const weightsArr = getAccessorData(prim.attributes.WEIGHTS_0);
+            const idxArr = getAccessorData(prim.indices);
+
+            const numVerts = basePos.length / 3;
+            const skinnedPos = new Float32Array(basePos);
+            const skinnedNorm = baseNorm ? new Float32Array(baseNorm) : null;
+
+            const posBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, skinnedPos, gl.DYNAMIC_DRAW);
+
+            let normBuf = null;
+            if (skinnedNorm) {
+                normBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, skinnedNorm, gl.DYNAMIC_DRAW);
+            }
+
+            let uvBuf = null;
+            if (uvArr) {
+                uvBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, uvArr, gl.STATIC_DRAW);
+            }
+
+            let idxBuf = null;
+            let indexType = gl.UNSIGNED_SHORT;
+            let count = numVerts;
+            if (idxArr) {
+                idxBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+                if (idxArr instanceof Uint32Array && !extUint) {
+                    const u16 = new Uint16Array(idxArr.length);
+                    for (let k = 0; k < idxArr.length; k++) u16[k] = idxArr[k];
+                    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, u16, gl.STATIC_DRAW);
+                } else {
+                    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxArr, gl.STATIC_DRAW);
+                    indexType = (idxArr instanceof Uint32Array) ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+                }
+                count = idxArr.length;
+            }
+
+            let tex = whiteSolidTex;
+            let baseColor = [1, 1, 1, 1];
+            let alphaCutoff = 0.0;
+            if (prim.material !== undefined && gltf.materials && gltf.materials[prim.material]) {
+                const mat = gltf.materials[prim.material];
+                const pbr = mat.pbrMetallicRoughness || {};
+                if (pbr.baseColorFactor) baseColor = pbr.baseColorFactor;
+                if (pbr.baseColorTexture && glTextures[pbr.baseColorTexture.index]) {
+                    tex = glTextures[pbr.baseColorTexture.index];
+                }
+                if (mat.alphaMode === 'MASK') alphaCutoff = mat.alphaCutoff !== undefined ? mat.alphaCutoff : 0.5;
+            }
+
+            drawCalls.push({
+                nodeIdx: nIdx,
+                skinIdx: node.skin !== undefined ? node.skin : (sceneSkins.length > 0 ? 0 : -1),
+                basePos, baseNorm, jointsArr, weightsArr,
+                skinnedPos, skinnedNorm,
+                posBuf, normBuf, uvBuf, idxBuf,
+                count, indexType,
+                modelMat: mat4Identity(),
+                tex, baseColor, alphaCutoff, unlit: 0
+            });
+        }
+    }
+
+    // Select default Idle_A animation & evaluate Frame 0 so bounding box reflects true Idle stance
+    buildAnimationButtonsUI();
+    const idleAnim = parsedAnimations.find(a => a.name.toLowerCase().includes('idle')) || parsedAnimations[0] || null;
+    comboQueue = [];
+    activeSkillVfx = null;
+    setActiveAnimation(idleAnim, false);
+    evaluateSkeletalAnimation(0);
+    computeSkinnedBounds(true);
+    buildPedestalBuffers(sceneRadius, 0.0, 0.0, 0.0);
+    for (const pc of pedestalCalls) {
+        pc.modelMat = mat4FromTRS([sceneCenter[0], sceneMinY, sceneCenter[2]], [0, 0, 0, 1], [1, 1, 1]);
+    }
+    resetCamera();
+}
+
+function computeSkinnedBounds(updateCameraBounds = true) {
+    let bMin = [Infinity, Infinity, Infinity];
+    let bMax = [-Infinity, -Infinity, -Infinity];
+    for (const dc of drawCalls) {
+        const arr = dc.skinnedPos;
+        for (let i = 0; i < arr.length; i += 3) {
+            const x = arr[i], y = arr[i+1], z = arr[i+2];
+            if (x < bMin[0]) bMin[0] = x;
+            if (y < bMin[1]) bMin[1] = y;
+            if (z < bMin[2]) bMin[2] = z;
+            if (x > bMax[0]) bMax[0] = x;
+            if (y > bMax[1]) bMax[1] = y;
+            if (z > bMax[2]) bMax[2] = z;
+        }
+    }
+    if (bMin[0] < Infinity) {
+        const cx = (bMin[0] + bMax[0]) * 0.5;
+        const cy = (bMin[1] + bMax[1]) * 0.5;
+        const cz = (bMin[2] + bMax[2]) * 0.5;
+        if (updateCameraBounds) {
+            sceneCenter = [cx, cy, cz];
+            sceneMinY = bMin[1];
+            sceneRadius = Math.max(Math.hypot(bMax[0]-bMin[0], bMax[1]-bMin[1], bMax[2]-bMin[2]) * 0.5, 0.3);
+        }
+        return { cx, cy, cz, minY: bMin[1] };
+    }
+    if (updateCameraBounds) {
+        sceneCenter = [0, 0.8, 0];
+        sceneMinY = 0.0;
+        sceneRadius = 1.6;
+    }
+    return { cx: 0, cy: 0.8, cz: 0, minY: 0.0 };
+}
+
+function evaluateSkeletalAnimation(tSec) {
+    // Reset to bind TRS
+    for (const n of sceneNodes) {
+        n.curT[0] = n.baseT[0]; n.curT[1] = n.baseT[1]; n.curT[2] = n.baseT[2];
+        n.curR[0] = n.baseR[0]; n.curR[1] = n.baseR[1]; n.curR[2] = n.baseR[2]; n.curR[3] = n.baseR[3];
+        n.curS[0] = n.baseS[0]; n.curS[1] = n.baseS[1]; n.curS[2] = n.baseS[2];
+    }
+
+    if (currentAnim) {
+        for (const ch of currentAnim.channels) {
+            const samp = ch.sampler;
+            const times = samp.input;
+            const vals = samp.output;
+            if (!times || !vals || times.length === 0) continue;
+            const node = sceneNodes[ch.nodeIdx];
+            if (!node) continue;
+
+            const nFrames = times.length;
+            let idx0 = 0, idx1 = 0, alpha = 0.0;
+            if (tSec <= times[0] || nFrames === 1) {
+                idx0 = idx1 = 0; alpha = 0.0;
+            } else if (tSec >= times[nFrames - 1]) {
+                idx0 = idx1 = nFrames - 1; alpha = 0.0;
+            } else {
+                // Binary search keyframe interval
+                let lo = 0, hi = nFrames - 1;
+                while (lo + 1 < hi) {
+                    const mid = (lo + hi) >> 1;
+                    if (times[mid] <= tSec) lo = mid;
+                    else hi = mid;
+                }
+                idx0 = lo; idx1 = hi;
+                const dt = times[idx1] - times[idx0];
+                alpha = dt > 1e-6 ? (tSec - times[idx0]) / dt : 0.0;
+            }
+
+            if (ch.path === 'translation') {
+                const o0 = idx0 * 3, o1 = idx1 * 3;
+                node.curT[0] = vals[o0] + (vals[o1] - vals[o0]) * alpha;
+                node.curT[1] = vals[o0+1] + (vals[o1+1] - vals[o0+1]) * alpha;
+                node.curT[2] = vals[o0+2] + (vals[o1+2] - vals[o0+2]) * alpha;
+            } else if (ch.path === 'rotation') {
+                const o0 = idx0 * 4, o1 = idx1 * 4;
+                const q = quatSlerp(
+                    [vals[o0], vals[o0+1], vals[o0+2], vals[o0+3]],
+                    [vals[o1], vals[o1+1], vals[o1+2], vals[o1+3]],
+                    alpha
+                );
+                node.curR[0] = q[0]; node.curR[1] = q[1]; node.curR[2] = q[2]; node.curR[3] = q[3];
+            }
+        }
+    }
+
+    // Walk hierarchy
+    function updateNodeHierarchy(nIdx, parentMat) {
+        const n = sceneNodes[nIdx];
+        const localMat = mat4FromTRS(n.curT, n.curR, n.curS);
+        n.worldMat = mat4Multiply(parentMat, localMat);
+        for (const cIdx of n.children) updateNodeHierarchy(cIdx, n.worldMat);
+    }
+    const ident = mat4Identity();
+    for (const rIdx of sceneRootIndices) updateNodeHierarchy(rIdx, ident);
+
+    // Update Skin Joint Matrices
+    for (const skin of sceneSkins) {
+        for (let j = 0; j < skin.joints.length; j++) {
+            const jointNode = sceneNodes[skin.joints[j]];
+            skin.jointMats[j] = mat4Multiply(jointNode.worldMat, skin.ibms[j]);
+        }
+    }
+
+    // CPU Skinning -> Dynamic WebGL Vertex Buffers
+    for (const dc of drawCalls) {
+        if (dc.skinIdx >= 0 && dc.skinIdx < sceneSkins.length && dc.jointsArr && dc.weightsArr) {
+            const jMats = sceneSkins[dc.skinIdx].jointMats;
+            const bPos = dc.basePos;
+            const bNorm = dc.baseNorm;
+            const sPos = dc.skinnedPos;
+            const sNorm = dc.skinnedNorm;
+            const js = dc.jointsArr;
+            const ws = dc.weightsArr;
+            const vCount = bPos.length / 3;
+
+            for (let i = 0; i < vCount; i++) {
+                const i3 = i * 3, i4 = i * 4;
+                const vx = bPos[i3], vy = bPos[i3+1], vz = bPos[i3+2];
+                const nx = bNorm ? bNorm[i3] : 0, ny = bNorm ? bNorm[i3+1] : 1, nz = bNorm ? bNorm[i3+2] : 0;
+                let px = 0, py = 0, pz = 0;
+                let rnx = 0, rny = 0, rnz = 0;
+
+                for (let k = 0; k < 4; k++) {
+                    const w = ws[i4 + k];
+                    if (w <= 0) continue;
+                    const m = jMats[js[i4 + k]];
+                    if (!m) continue;
+                    px += w * (m[0]*vx + m[4]*vy + m[8]*vz + m[12]);
+                    py += w * (m[1]*vx + m[5]*vy + m[9]*vz + m[13]);
+                    pz += w * (m[2]*vx + m[6]*vy + m[10]*vz + m[14]);
+                    if (sNorm) {
+                        rnx += w * (m[0]*nx + m[4]*ny + m[8]*nz);
+                        rny += w * (m[1]*nx + m[5]*ny + m[9]*nz);
+                        rnz += w * (m[2]*nx + m[6]*ny + m[10]*nz);
+                    }
+                }
+                sPos[i3] = px; sPos[i3+1] = py; sPos[i3+2] = pz;
+                if (sNorm) {
+                    sNorm[i3] = rnx; sNorm[i3+1] = rny; sNorm[i3+2] = rnz;
+                }
+            }
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, dc.posBuf);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, sPos);
+            if (dc.normBuf && sNorm) {
+                gl.bindBuffer(gl.ARRAY_BUFFER, dc.normBuf);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, sNorm);
+            }
+            dc.modelMat = ident;
+        } else {
+            dc.modelMat = sceneNodes[dc.nodeIdx] ? sceneNodes[dc.nodeIdx].worldMat : ident;
+        }
+    }
+}
+
+window.onPokemonSkillVfxLoaded = async function(pokeId, payload) {
+    if (pokeId !== activePokeId) return;
+    for (const t of realVfxTextures) gl.deleteTexture(t);
+    realVfxTextures = [];
+    realVfxMeshes = {};
+    realVfxSkills = (payload && payload.skills) ? payload.skills : {};
+
+    if (payload && payload.textures && payload.textures.length) {
+        realVfxTextures = await Promise.all(payload.textures.map(b64 => new Promise(resolve => {
+            const img = new Image();
+            img.onload = () => {
+                const tex = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, tex);
+                gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+                const isPOT = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
+                if (isPOT) {
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+                } else {
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                }
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                resolve(tex);
+            };
+            img.onerror = () => resolve(whiteSolidTex);
+            img.src = 'data:image/png;base64,' + b64;
+        })));
+    }
+
+    if (payload && payload.meshes) {
+        for (const [smName, m] of Object.entries(payload.meshes)) {
+            const n = m.pos.length / 3;
+            const norm = new Float32Array(n * 3);
+            for (let i = 1; i < norm.length; i += 3) norm[i] = 1.0;
+            const posBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.pos), gl.STATIC_DRAW);
+            const normBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, norm, gl.STATIC_DRAW);
+            const uvBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.uv), gl.STATIC_DRAW);
+            const idxBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+            const useU32 = (n >= 65535 && extUint);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, useU32 ? new Uint32Array(m.idx) : new Uint16Array(m.idx), gl.STATIC_DRAW);
+            realVfxMeshes[smName] = {
+                posBuf, normBuf, uvBuf, idxBuf,
+                count: m.idx.length,
+                indexType: useU32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT
+            };
+        }
+    }
+};
+
+// ============================================================================
+// 3D SKILL VFX RENDERER (REAL IN-GAME UPK MESHES, SOCKETS & PARTICLE TEXTURES)
+// ============================================================================
+function getBoneWorldPos(boneName) {
+    if (boneName && sceneNodes.length) {
+        const low = boneName.toLowerCase();
+        const node = sceneNodes.find(n => n.name && n.name.toLowerCase() === low);
+        if (node && node.worldMat) {
+            return [node.worldMat[12], node.worldMat[13], node.worldMat[14]];
+        }
+    }
+    return [sceneCenter[0], sceneCenter[1], sceneCenter[2]];
+}
+
+function renderSkillVfx(vpMat) {
+    if (!vfxEnabled || !activeSkillVfx) return;
+    const skName = activeSkillVfx.name;
+    const realEvents = realVfxSkills[skName];
+
+    // If real in-game VFX exists for this skill, render ONLY real UPK meshes & sprite textures!
+    if (realEvents && realEvents.length > 0) {
+        const t = activeSkillVfx.time;
+        const dur = Math.max(activeSkillVfx.duration, 0.5);
+        const R = sceneRadius;
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.depthMask(false);
+        gl.disable(gl.CULL_FACE);
+
+        const eye = [
+            camTarget[0] + camDist * Math.cos(camPitch) * Math.sin(camYaw),
+            camTarget[1] + camDist * Math.sin(camPitch),
+            camTarget[2] + camDist * Math.cos(camPitch) * Math.cos(camYaw)
+        ];
+        // Camera billboard basis
+        let fz = [camTarget[0]-eye[0], camTarget[1]-eye[1], camTarget[2]-eye[2]];
+        let fl = Math.hypot(fz[0], fz[1], fz[2]) || 1;
+        fz = [fz[0]/fl, fz[1]/fl, fz[2]/fl];
+        let rx = [-fz[2], 0, fz[0]];
+        let rl = Math.hypot(rx[0], rx[1], rx[2]) || 1;
+        rx = [rx[0]/rl, rx[1]/rl, rx[2]/rl];
+        let ux = [
+            fz[1]*rx[2] - fz[2]*rx[1],
+            fz[2]*rx[0] - fz[0]*rx[2],
+            fz[0]*rx[1] - fz[1]*rx[0]
+        ];
+        const billMatBase = [
+            rx[0], rx[1], rx[2], 0,
+            ux[0], ux[1], ux[2], 0,
+            -fz[0], -fz[1], -fz[2], 0,
+            0, 0, 0, 1
+        ];
+
+        for (let ei = 0; ei < realEvents.length; ei++) {
+            const ev = realEvents[ei];
+            const trigT = Math.min(ev.t || 0, dur * 0.72);
+            const age = t - trigT;
+            const defaultLife = Math.max(0.75, dur - trigT + 0.25);
+            if (age < 0) continue;
+
+            const bPos = getBoneWorldPos(ev.bone);
+            // Uniformly scale UE3 socket offset (0.35x) to preserve exact battle formation in camera
+            const sx = ((ev.loc ? ev.loc[0] : 0) / 100.0) * 0.35;
+            const sy = ((ev.loc ? ev.loc[2] : 0) / 100.0) * 0.35;
+            const sz = (-(ev.loc ? ev.loc[1] : 0) / 100.0) * 0.35;
+            const wx = bPos[0] + sx;
+            const wy = Math.max(sceneMinY + 0.05, bPos[1] + sy);
+            const wz = bPos[2] + sz;
+
+            for (let j = 0; j < ev.emitters.length; j++) {
+                const em = ev.emitters[j];
+                const life = em.life ? Math.max(0.45, Math.min(2.2, em.life)) : defaultLife;
+                if (age > life) continue;
+                const ep = Math.min(1.0, age / life);
+                const env = Math.sin(ep * Math.PI);
+                const alpha = Math.min(1.0, env * 1.35);
+
+                const tex = (em.tex >= 0 && realVfxTextures[em.tex]) ? realVfxTextures[em.tex] : whiteSolidTex;
+                const ec = em.c || [1.0, 1.0, 1.0];
+                const vx = em.vel ? em.vel[0] * 0.35 : 0;
+                const vy = em.vel ? em.vel[1] * 0.35 : 0;
+                const vz = em.vel ? em.vel[2] * 0.35 : 0;
+                const pxBase = wx + vx * age;
+                const pyBase = Math.max(sceneMinY + 0.05, wy + vy * age);
+                const pzBase = wz + vz * age;
+
+                if (em.type === 'mesh' && em.sm && realVfxMeshes[em.sm]) {
+                    const mGeo = realVfxMeshes[em.sm];
+                    const pop = Math.min(1.0, age * 5.0);
+                    const szRef = em.sz ? Math.max(0.35, Math.min(2.6, Math.max(em.sz[0], em.sz[1], em.sz[2]) * 0.45)) : Math.max(0.65, R * 0.72);
+                    const sc = (0.35 + 0.65 * pop) * szRef;
+                    const rotY = age * (1.8 + (j % 2) * 0.9);
+                    const q = [0, Math.sin(rotY * 0.5), 0, Math.cos(rotY * 0.5)];
+                    const mMat = mat4FromTRS([pxBase, pyBase, pzBase], q, [sc, sc, sc]);
+                    drawCallItem({
+                        ...mGeo, modelMat: mMat, tex,
+                        baseColor: [ec[0], ec[1], ec[2], alpha * 0.85],
+                        alphaCutoff: 0.02, unlit: 1, uvScale: [1, 1], uvOffset: [age * 0.35, -age * 0.65]
+                    }, vpMat);
+                } else if (em.type === 'sprite' && unitQuadGeo) {
+                    const sub = em.sub || [1, 1];
+                    const subH = Math.max(1, sub[0] || 1);
+                    const subV = Math.max(1, sub[1] || 1);
+                    const totalCells = subH * subV;
+                    const uvSc = [1.0 / subH, 1.0 / subV];
+                    const count = Math.min(4, Math.max(1, em.cnt || 1));
+                    const baseQSc = em.sz ? Math.max(0.22, Math.min(2.2, Math.max(em.sz[0], em.sz[1]) * 0.35)) : (R * 0.52);
+
+                    for (let k = 0; k < count; k++) {
+                        const cell = totalCells > 1 ? Math.floor((ep * totalCells + k) % totalCells) : 0;
+                        const colIdx = cell % subH;
+                        const rowIdx = Math.floor(cell / subH);
+                        const uvOff = [colIdx / subH, rowIdx / subV];
+
+                        let px = pxBase, py = pyBase, pz = pzBase;
+                        if (count > 1) {
+                            const ang = age * 1.6 + (k / count) * Math.PI * 2 + ei;
+                            const rad = R * (0.12 + ep * 0.42);
+                            px += Math.cos(ang) * rad;
+                            py += (k / count - 0.5) * R * 0.35;
+                            pz += Math.sin(ang) * rad;
+                        }
+                        const qSc = baseQSc * (0.55 + 0.45 * env);
+                        const mMat = new Float32Array(billMatBase);
+                        mMat[0] *= qSc; mMat[1] *= qSc; mMat[2] *= qSc;
+                        mMat[4] *= qSc; mMat[5] *= qSc; mMat[6] *= qSc;
+                        mMat[12] = px; mMat[13] = py; mMat[14] = pz;
+                        drawCallItem({
+                            ...unitQuadGeo, modelMat: mMat, tex,
+                            baseColor: [ec[0], ec[1], ec[2], alpha * (count === 1 ? 0.72 : 0.42)],
+                            alphaCutoff: 0.02, unlit: 1, uvScale: uvSc, uvOffset: uvOff
+                        }, vpMat);
+                    }
+                }
+            }
+        }
+
+        gl.enable(gl.CULL_FACE);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        return;
+    }
+
+    if (!unitRingGeo) return;
+    const lv = activeSkillVfx.level;
+    const t = activeSkillVfx.time;
+    const dur = Math.max(activeSkillVfx.duration, 0.5);
+    const p = Math.min(1.0, t / dur);
+    const pal = activeVfxPalette;
+    const R = sceneRadius;
+    const cx = sceneCenter[0], cy = sceneCenter[1], cz = sceneCenter[2];
+    const yFloor = sceneMinY + 0.01;
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.depthMask(false);
+
+    // 1. Expanding Elemental Ground Shockwave Rings (All skill levels 1..4)
+    const numRings = lv + 1;
+    for (let r = 0; r < numRings; r++) {
+        const phase = ((t * (1.2 + lv * 0.25) + r / numRings) % 1.0);
+        const scale = R * (0.45 + phase * (0.8 + lv * 0.35));
+        const alpha = (1.0 - phase) * 0.85;
+        const rotY = t * (2.5 - r * 1.2);
+        const q = [0, Math.sin(rotY * 0.5), 0, Math.cos(rotY * 0.5)];
+        const mat = mat4FromTRS([cx, yFloor + r * 0.02, cz], q, [scale, 1, scale]);
+        const col = (r % 2 === 0) ? [pal.p[0], pal.p[1], pal.p[2], alpha] : [pal.s[0], pal.s[1], pal.s[2], alpha];
+        drawCallItem({
+            ...unitRingGeo, modelMat: mat, tex: whiteSolidTex,
+            baseColor: col, alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+    }
+
+    // 2. Orbiting Elemental Energy Orbs / Projectiles (Level >= 1)
+    const numOrbs = lv * 4;
+    for (let i = 0; i < numOrbs; i++) {
+        const ang = t * (4.0 + lv) + (i / numOrbs) * Math.PI * 2;
+        const orbitR = R * (0.55 + 0.35 * Math.sin(t * 3.0 + i));
+        const ox = cx + Math.cos(ang) * orbitR;
+        const oz = cz + Math.sin(ang) * orbitR + (lv >= 2 ? Math.sin(p * Math.PI) * R * 0.45 : 0);
+        const oy = yFloor + R * (0.25 + 0.75 * ((i / numOrbs + t * 0.8) % 1.0));
+        const orbScale = R * (0.07 + 0.03 * (i % 3));
+        const mat = mat4FromTRS([ox, oy, oz], [0, 0, 0, 1], [orbScale, orbScale, orbScale]);
+        const col = (i % 2 === 0) ? [pal.p[0], pal.p[1], pal.p[2], 0.88] : [pal.s[0], pal.s[1], pal.s[2], 0.88];
+        drawCallItem({
+            ...unitSphereGeo, modelMat: mat, tex: whiteSolidTex,
+            baseColor: col, alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+    }
+
+    // 3. Level >= 2: Rising Elemental Vortex Cylinder & Forward Slash Wave
+    if (lv >= 2) {
+        const vortexScale = R * (0.65 + 0.2 * Math.sin(t * 6.0));
+        const vortexH = R * (1.1 + 0.5 * Math.sin(p * Math.PI));
+        const matV = mat4FromTRS([cx, yFloor + vortexH * 0.5, cz], [0, 0, 0, 1], [vortexScale, vortexH, vortexScale]);
+        drawCallItem({
+            ...unitCylinderGeo, modelMat: matV, tex: whiteSolidTex,
+            baseColor: [pal.p[0], pal.p[1], pal.p[2], 0.24 * Math.sin(p * Math.PI)], alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+    }
+
+    // 4. Level >= 3: Forward Energy Beam / Blast Sphere in front of Pokémon (+Z)
+    if (lv >= 3 && p > 0.22 && p < 0.88) {
+        const bp = (p - 0.22) / 0.66;
+        const beamZ = cz + R * (0.6 + bp * 1.8);
+        const blastR = R * (0.28 + Math.sin(bp * Math.PI) * (0.35 + (lv - 2) * 0.22));
+        const matB = mat4FromTRS([cx, cy, beamZ], [0, 0, 0, 1], [blastR, blastR, blastR * 1.4]);
+        drawCallItem({
+            ...unitSphereGeo, modelMat: matB, tex: whiteSolidTex,
+            baseColor: [pal.p[0], pal.p[1], pal.p[2], 0.72 * Math.sin(bp * Math.PI)], alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+        const matCore = mat4FromTRS([cx, cy, beamZ], [0, 0, 0, 1], [blastR * 0.6, blastR * 0.6, blastR * 0.9]);
+        drawCallItem({
+            ...unitSphereGeo, modelMat: matCore, tex: whiteSolidTex,
+            baseColor: [1.0, 1.0, 1.0, 0.88 * Math.sin(bp * Math.PI)], alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+    }
+
+    // 5. Level == 4 (TUYỆT KỸ NỘ / ULTIMATE): Ascending Lightning/Beam Pillars & Nova Dome
+    if (lv === 4) {
+        const numPillars = 6;
+        for (let k = 0; k < numPillars; k++) {
+            const a = (k / numPillars) * Math.PI * 2 + t * 2.2;
+            const pr = R * 0.95;
+            const px = cx + Math.cos(a) * pr;
+            const pz = cz + Math.sin(a) * pr;
+            const pScale = R * 0.09;
+            const pH = R * 2.6 * Math.sin(p * Math.PI);
+            const matP = mat4FromTRS([px, yFloor + pH * 0.5, pz], [0, 0, 0, 1], [pScale, pH, pScale]);
+            drawCallItem({
+                ...unitCylinderGeo, modelMat: matP, tex: whiteSolidTex,
+                baseColor: [pal.s[0], pal.s[1], pal.s[2], 0.55], alphaCutoff: 0.0, unlit: 1
+            }, vpMat);
+        }
+        // Expanding Ultimate Aura Dome
+        const domeR = R * (0.7 + Math.sin(p * Math.PI) * 0.85);
+        const matDome = mat4FromTRS([cx, cy, cz], [0, 0, 0, 1], [domeR, domeR, domeR]);
+        drawCallItem({
+            ...unitSphereGeo, modelMat: matDome, tex: whiteSolidTex,
+            baseColor: [pal.p[0], pal.p[1], pal.p[2], 0.20 * Math.sin(p * Math.PI)], alphaCutoff: 0.0, unlit: 1
+        }, vpMat);
+    }
+
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+}
+
+function drawCallItem(dc, vpMat) {
+    const mvp = mat4Multiply(vpMat, dc.modelMat);
+    gl.uniformMatrix4fv(shaderProgram.uMVP, false, mvp);
+    gl.uniformMatrix4fv(shaderProgram.uModel, false, dc.modelMat);
+    gl.uniform4fv(shaderProgram.uBaseColor, dc.baseColor);
+    gl.uniform1f(shaderProgram.uAlphaCutoff, dc.alphaCutoff);
+    gl.uniform1i(shaderProgram.uUnlit, dc.unlit || 0);
+    gl.uniform2fv(shaderProgram.uUVScale, dc.uvScale || [1, 1]);
+    gl.uniform2fv(shaderProgram.uUVOffset, dc.uvOffset || [0, 0]);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, dc.tex);
+    gl.uniform1i(shaderProgram.uTex, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, dc.posBuf);
+    gl.enableVertexAttribArray(shaderProgram.aPos);
+    gl.vertexAttribPointer(shaderProgram.aPos, 3, gl.FLOAT, false, 0, 0);
+
+    if (dc.normBuf) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, dc.normBuf);
+        gl.enableVertexAttribArray(shaderProgram.aNorm);
+        gl.vertexAttribPointer(shaderProgram.aNorm, 3, gl.FLOAT, false, 0, 0);
+    } else {
+        gl.disableVertexAttribArray(shaderProgram.aNorm);
+        gl.vertexAttrib3f(shaderProgram.aNorm, 0, 1, 0);
+    }
+
+    if (dc.uvBuf) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, dc.uvBuf);
+        gl.enableVertexAttribArray(shaderProgram.aUV);
+        gl.vertexAttribPointer(shaderProgram.aUV, 2, gl.FLOAT, false, 0, 0);
+    } else {
+        gl.disableVertexAttribArray(shaderProgram.aUV);
+        gl.vertexAttrib2f(shaderProgram.aUV, 0, 0);
+    }
+
+    const mode = wireframeMode ? gl.LINES : gl.TRIANGLES;
+    if (dc.idxBuf) {
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dc.idxBuf);
+        gl.drawElements(mode, dc.count, dc.indexType, 0);
+    } else {
+        gl.drawArrays(mode, 0, dc.count);
+    }
+}
+
+function renderLoop(nowTs) {
+    requestAnimationFrame(renderLoop);
+    if (!gl || !shaderProgram) return;
+
+    const dt = Math.min(0.1, (nowTs - lastFrameTs) / 1000.0);
+    lastFrameTs = nowTs;
+
+    if (currentAnim && animPlaying) {
+        animTime += dt * animSpeed;
+        if (activeSkillVfx) {
+            activeSkillVfx.time += dt * animSpeed;
+        }
+        if (animTime >= currentAnim.duration) {
+            if (comboQueue.length > 0) {
+                const nextName = comboQueue.shift();
+                const nextAnim = parsedAnimations.find(a => a.name === nextName);
+                if (nextAnim) {
+                    setActiveAnimation(nextAnim, true);
+                }
+            } else if (returnToIdleAfterSkill && ANIM_META[currentAnim.name]?.isSkill) {
+                const idleAnim = parsedAnimations.find(a => a.name.toLowerCase().includes('idle')) || parsedAnimations[0];
+                activeSkillVfx = null;
+                if (idleAnim && idleAnim !== currentAnim) {
+                    setActiveAnimation(idleAnim, false);
+                } else {
+                    animTime = animTime % currentAnim.duration;
+                }
+            } else {
+                animTime = animTime % currentAnim.duration;
+                if (activeSkillVfx) activeSkillVfx.time = animTime;
+            }
+        }
+        evaluateSkeletalAnimation(animTime);
+        if (currentAnim && !ANIM_META[currentAnim.name]?.isSkill && !currentAnim.name.startsWith('Skill_')) {
+            const lb = computeSkinnedBounds(false);
+            sceneMinY = lb.minY;
+            sceneCenter = [lb.cx, lb.cy, lb.cz];
+            const pMat = mat4FromTRS([lb.cx, lb.minY, lb.cz], [0, 0, 0, 1], [1, 1, 1]);
+            for (const pc of pedestalCalls) pc.modelMat = pMat;
+        }
+        updateTimelineUI();
+    }
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(rect.width * dpr);
+    const h = Math.floor(rect.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.04, 0.08, 0.16, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    if (autoRotate) camYaw += 0.0065;
+
+    const eye = [
+        camTarget[0] + camDist * Math.cos(camPitch) * Math.sin(camYaw),
+        camTarget[1] + camDist * Math.sin(camPitch),
+        camTarget[2] + camDist * Math.cos(camPitch) * Math.cos(camYaw)
+    ];
+
+    const aspect = canvas.width / Math.max(canvas.height, 1);
+    const proj = mat4Perspective(40 * Math.PI / 180, aspect, sceneRadius * 0.02, sceneRadius * 40.0);
+    const view = mat4LookAt(eye, camTarget, [0, 1, 0]);
+    const vpMat = mat4Multiply(proj, view);
+
+    gl.useProgram(shaderProgram);
+
+    if (showPedestal) {
+        for (const pc of pedestalCalls) drawCallItem(pc, vpMat);
+    }
+    for (const dc of drawCalls) {
+        drawCallItem(dc, vpMat);
+    }
+    renderSkillVfx(vpMat);
+}
+
+// ============================================================================
+// ANIMATION & SKILL CASTING UI CONTROLS
+// ============================================================================
+let toastTimer = null;
+function showSkillToast(msg) {
+    const el = document.getElementById('skillToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function autoDetectVfxPalette(poke) {
+    if (vfxThemeMode !== 'auto') return VFX_PALETTES[vfxThemeMode] || VFX_PALETTES.thunder;
+    const s = `${poke.mesh_name} ${poke.display_name}`.toLowerCase();
+    if (/pika|lei|shandian|jiekeluomu|jielaaola/.test(s)) return VFX_PALETTES.thunder;
+    if (/huo|penhuolong|yandi|fengwang|guladuo|boerkai|leixilamu/.test(s)) return VFX_PALETTES.fire;
+    if (/shui|bing|jiaherengwa|baolilong|gaiouka|paluqiya|chenglong|qiuleimu/.test(s)) return VFX_PALETTES.water;
+    if (/chaomeng|genggui|qiladina|dakelaiyi|anhei|daiou|suoluoyake|menghuan|lunalala/.test(s)) return VFX_PALETTES.psychic;
+    if (/long|liekongzuo|miaowa|xiyiwang|jigeerde|lieyaolusha|kailong/.test(s)) return VFX_PALETTES.dragon;
+    if (/aerzhousi|jianzhiwang|dunzhiwang|diyaluka|zheerniyasi|suoerjialieao/.test(s)) return VFX_PALETTES.divine;
+    return VFX_PALETTES.thunder;
+}
+
+function setVfxTheme(val) {
+    vfxThemeMode = val;
+    const p = pokemonData.find(x => x.poke_id === activePokeId);
+    if (p) activeVfxPalette = autoDetectVfxPalette(p);
+}
+
+function buildAnimationButtonsUI() {
+    const bar = document.getElementById('animButtonsBar');
+    let html = '<span class="deck-label">⚔️ Chiêu Thức & Hành Động:</span>';
+
+    if (parsedAnimations.length === 0) {
+        html += '<span style="color:#94a3b8; font-size:0.8rem;">Mô hình tĩnh</span>';
+        bar.innerHTML = html;
+        return;
+    }
+
+    // Sort animations by ANIM_ORDER
+    const sorted = [...parsedAnimations].sort((a, b) => {
+        const ia = ANIM_ORDER.indexOf(a.name);
+        const ib = ANIM_ORDER.indexOf(b.name);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
+    for (const anim of sorted) {
+        if (anim.name === 'stun_start' || anim.name === 'stun_end') continue;
+        const meta = ANIM_META[anim.name] || { label: `🎬 ${anim.name}`, cls: "", isSkill: false, vfxLevel: 0 };
+        html += `<button class="anim-btn ${meta.cls}" data-anim="${anim.name}" onclick="onClickAnimBtn('${anim.name}')">${meta.label}</button>`;
+    }
+
+    // Add Combo button if Pokémon has skills
+    const hasSkills = parsedAnimations.some(a => a.name.startsWith('Skill_'));
+    if (hasSkills) {
+        html += `<button class="anim-btn skill-combo" id="btnComboChain" onclick="playFullCombo()">🔥 TUNG COMBO LIÊN HOÀN (A➔B➔C➔NỘ)</button>`;
+    }
+
+    bar.innerHTML = html;
+}
+
+function onClickAnimBtn(animName) {
+    comboQueue = [];
+    document.getElementById('btnComboChain')?.classList.remove('active');
+    triggerNamedAnim(animName);
+}
+
+function triggerNamedAnim(animName) {
+    const anim = parsedAnimations.find(a => a.name === animName);
+    if (!anim) return;
+    setActiveAnimation(anim, true);
+}
+
+function setActiveAnimation(anim, showBanner = false) {
+    currentAnim = anim;
+    animTime = 0;
+    animPlaying = true;
+    document.getElementById('btnPlayPause').innerHTML = '⏸️ Tạm Dừng';
+
+    document.querySelectorAll('.anim-btn[data-anim]').forEach(btn => {
+        btn.classList.toggle('active', anim && btn.dataset.anim === anim.name);
+    });
+
+    if (anim) {
+        const meta = ANIM_META[anim.name] || { label: anim.name, vfxLevel: anim.name.startsWith('Skill_') ? 3 : 0 };
+        const effLv = meta.vfxLevel || (anim.name.startsWith('Skill_') ? 3 : 0);
+        if (effLv > 0) {
+            activeSkillVfx = { name: anim.name, level: effLv, time: 0, duration: anim.duration };
+        } else {
+            activeSkillVfx = null;
+        }
+        if (showBanner) {
+            const p = pokemonData.find(x => x.poke_id === activePokeId);
+            const pName = p ? p.display_name : 'Pokémon';
+            const realEvs = realVfxSkills[anim.name];
+            const psTag = (realEvs && realEvs.length) ? ` [VFX: ${realEvs[0].ps}]` : '';
+            showSkillToast(`${pName} ➔ ${meta.label} (${anim.duration.toFixed(1)}s)${psTag}`);
+        }
+    }
+}
+
+function playFullCombo() {
+    const seq = ['Skill_A', 'Skill_B', 'Skill_C', 'Skill_D', 'win'].filter(
+        name => parsedAnimations.some(a => a.name === name)
+    );
+    if (seq.length === 0) return;
+    document.getElementById('btnComboChain')?.classList.add('active');
+    const first = seq.shift();
+    comboQueue = seq;
+    triggerNamedAnim(first);
+    const p = pokemonData.find(x => x.poke_id === activePokeId);
+    showSkillToast(`🔥 ${p ? p.display_name : 'Pokémon'} kích hoạt CHUỖI COMBO LIÊN HOÀN!`);
+}
+
+function toggleAnimPlay() {
+    animPlaying = !animPlaying;
+    document.getElementById('btnPlayPause').innerHTML = animPlaying ? '⏸️ Tạm Dừng' : '▶️ Phát Tiếp';
+}
+
+function toggleLoopSkill() {
+    returnToIdleAfterSkill = !returnToIdleAfterSkill;
+    const btn = document.getElementById('btnLoopSkill');
+    btn.classList.toggle('active', !returnToIdleAfterSkill);
+    btn.innerHTML = returnToIdleAfterSkill ? '🔁 Tự Về Idle Sau Khi Tung Chiêu' : '🔁 Đang Lặp Lại Đòn Đánh Liên Tục';
+}
+
+function setAnimSpeed(val) {
+    animSpeed = parseFloat(val) || 1.0;
+}
+
+function scrubTimeline(val) {
+    if (!currentAnim) return;
+    animPlaying = false;
+    document.getElementById('btnPlayPause').innerHTML = '▶️ Phát Tiếp';
+    animTime = (parseFloat(val) / 1000.0) * currentAnim.duration;
+    if (activeSkillVfx) activeSkillVfx.time = animTime;
+    evaluateSkeletalAnimation(animTime);
+    updateTimelineUI();
+}
+
+function updateTimelineUI() {
+    if (!currentAnim) return;
+    const slider = document.getElementById('animTimeline');
+    const lbl = document.getElementById('animTimeLabel');
+    slider.value = Math.min(1000, Math.floor((animTime / currentAnim.duration) * 1000));
+    lbl.textContent = `${animTime.toFixed(2)} / ${currentAnim.duration.toFixed(2)}s`;
+}
+
+// ============================================================================
+// POKEMON SELECTION & GRID FILTERING
+// ============================================================================
+function selectPokemon3D(pokeId, scrollToTop = false) {
+    const p = pokemonData.find(x => x.poke_id === pokeId);
+    if (!p) return;
+    activePokeId = pokeId;
+    activeVfxPalette = autoDetectVfxPalette(p);
+
+    const animCount = (p.anims || []).length;
+    document.getElementById('stagePokeTitle').textContent = `[#${p.id}] ${p.display_name} (${p.mesh_name})`;
+    document.getElementById('stagePokeMeta').textContent =
+        `Package: ${p.upk} | Đa giác: ${p.tris.toLocaleString()} tris | Bộ động tác & Chiêu thức: ${animCount} clips | ${p.cat_label}`;
+    document.getElementById('btnDownloadGlb').href = `Pokemon_3D_Web/glb/${p.poke_id}.glb`;
+
+    document.querySelectorAll('.quick-poke-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === pokeId);
+    });
+    document.querySelectorAll('.poke-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.id === pokeId);
+    });
+
+    const overlay = document.getElementById('loadingOverlay');
+    document.getElementById('loadingText').textContent = `Đang nạp mô hình 3D & Chiêu thức: ${p.display_name}...`;
+    overlay.classList.remove('hidden');
+
+    if (scrollToTop) {
+        document.getElementById('stageSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const oldVfxScript = document.getElementById('dynamicVfxScript');
+    if (oldVfxScript) oldVfxScript.remove();
+    realVfxSkills = {};
+    const sv = document.createElement('script');
+    sv.id = 'dynamicVfxScript';
+    sv.src = `Pokemon_3D_Web/skill_vfx/${p.poke_id}.js`;
+    document.body.appendChild(sv);
+
+    const oldScript = document.getElementById('dynamicGlbScript');
+    if (oldScript) oldScript.remove();
+    const s = document.createElement('script');
+    s.id = 'dynamicGlbScript';
+    s.src = p.js_rel;
+    s.onerror = () => {
+        document.getElementById('loadingText').textContent = `Không tìm thấy dữ liệu 3D: ${p.js_rel}`;
+    };
+    document.body.appendChild(s);
+}
+
+function stepPokemon(dir) {
+    if (!filteredList.length) return;
+    const idx = filteredList.findIndex(x => x.poke_id === activePokeId);
+    const nextIdx = idx === -1 ? 0 : (idx + dir + filteredList.length) % filteredList.length;
+    selectPokemon3D(filteredList[nextIdx].poke_id, false);
+}
+
+function buildQuickSelector() {
+    const bar = document.getElementById('quickSelectorBar');
+    let html = '<span class="quick-label">⭐ Nổi Bật:</span>';
+    for (const meshName of featuredMeshes) {
+        const p = pokemonData.find(x => x.mesh_name === meshName);
+        if (!p) continue;
+        html += `<button class="quick-poke-btn" data-id="${p.poke_id}" onclick="selectPokemon3D('${p.poke_id}', false)">#${p.id} ${p.display_name}</button>`;
+    }
+    bar.innerHTML = html;
+}
+
+function filterCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+}
+
+function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    filteredList = pokemonData.filter(p => {
+        if (currentCategory !== 'all') {
+            if (currentCategory === 'Ba_Chu_Huyen_Thoai') {
+                if (p.category !== 'Ba_Chu_Huyen_Thoai' && p.category !== 'Ba_Chu') return false;
+            } else if (p.category !== currentCategory) {
+                return false;
+            }
+        }
+        if (!q) return true;
+        const hay = `${p.id} ${p.display_name} ${p.mesh_name} ${p.upk} ${p.cat_label}`.toLowerCase();
+        return hay.includes(q);
+    });
+    document.getElementById('resultCountText').textContent = `Hiển thị ${filteredList.length} / ${pokemonData.length} mô hình Pokémon 3D`;
+    renderGrid();
+}
+
+function renderGrid() {
+    const grid = document.getElementById('pokeGrid');
+    grid.innerHTML = filteredList.map(p => {
+        const ac = (p.anims || []).length;
+        return `
+        <article class="poke-card ${p.poke_id === activePokeId ? 'selected' : ''}" data-id="${p.poke_id}" onclick="selectPokemon3D('${p.poke_id}', true)">
+            <div class="card-preview">
+                <img src="${p.preview_rel}" alt="${p.display_name}" loading="lazy">
+                <span class="idx-badge">#${String(p.id).padStart(3, '0')}</span>
+                <span class="cat-tag cat-${p.category}">${p.cat_label}</span>
+                <div class="preview-overlay">
+                    <span style="font-size:0.71rem; color:#fde047; font-weight:700;">⚡ ${ac} Chiêu & Anim</span>
+                    <span class="play-3d-pill">⚔️ TUNG CHIÊU 3D</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="poke-title" title="${p.display_name}">${p.display_name}</div>
+                <div class="poke-mesh-id" title="${p.mesh_name}">${p.mesh_name}</div>
+                <div class="poke-meta-row">
+                    <span>📐 ${p.tris.toLocaleString()} tris</span>
+                    <span>🎬 ${ac} clips</span>
+                    <span>💾 ${p.glb_size_kb} KB</span>
+                </div>
+            </div>
+        </article>`;
+    }).join('');
+}
+
+// Initialize
+initWebGL();
+buildQuickSelector();
+applyFilters();
+const defaultPoke = pokemonData.find(x => x.mesh_name === "HT_M_BZXiaoZhiPiKaQiu") || pokemonData[0];
+if (defaultPoke) {
+    selectPokemon3D(defaultPoke.poke_id, false);
+}
+</script>
+</body>
+</html>

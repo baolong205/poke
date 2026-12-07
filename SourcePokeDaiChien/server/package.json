@@ -1,0 +1,18 @@
+{
+  "name": "pokemaster-game-server",
+  "version": "1.0.0",
+  "description": "Authentic Pokedaichien / PokeMaster Node.js + Express + WebSocket + MongoDB Game Server",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb-memory-server": "^11.4.0",
+    "mongoose": "^8.10.1",
+    "ws": "^8.18.0"
+  }
+}
